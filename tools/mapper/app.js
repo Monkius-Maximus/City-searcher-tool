@@ -10,7 +10,7 @@
      ed    (localStorage)      suas edições pendentes: added / patched / removed / rects
      N     (derivado)          a árvore final que a tela desenha
 
-   Exportar produz map/edits.json, que o worldbuild.py mescla no próximo build.
+   Exportar produz map/edits.<país>.json, que o worldbuild.py mescla no próximo build.
    A pesquisa em markdown nunca é sobrescrita — as duas fontes compõem.
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -23,11 +23,15 @@ if (!W) { document.body.innerHTML =
 
 const SVG = document.getElementById('svg');
 const NS = 'http://www.w3.org/2000/svg';
-const KEY = 'city-searcher-edits-v2';
+const CC = String(W.country.code || 'xx').toLowerCase();
+const KEY = 'city-searcher-edits-v2:' + CC;
 
-const KIND = {region:'região', state:'estado', subregion:'sub-região',
-              city:'cidade', district:'bairro', venue:'local'};
-const KIND_ORDER = ['region','state','subregion','city','district','venue'];
+// níveis vêm do país: o Brasil tem 4 até a cidade, a Espanha 3, Portugal 2
+const KIND_ORDER = W.levelNames;
+const CITY_LV = KIND_ORDER.indexOf('city');
+const MAX_LV = KIND_ORDER.length - 1;
+const KIND = {district: 'bairro', venue: 'local'};
+KIND_ORDER.forEach((k, i) => { if (i <= CITY_LV) KIND[k] = (W.country.levels || [])[i] || k; });
 const TIERS = ['', 'hero', 'generic+signature', 'generic'];
 const CAT = {
   commerce:{c:'--gold', g:'▤', n:'Comércio'},   event:{c:'--pink', g:'★', n:'Evento'},
@@ -100,7 +104,11 @@ function computeLayout(N, roots, fixed) {
 /* ── estado editável ────────────────────────────────────────────────────── */
 const blank = () => ({added: [], patched: {}, removed: [], rects: {}});
 let ed = blank();
-try { const raw = localStorage.getItem(KEY); if (raw) ed = Object.assign(blank(), JSON.parse(raw)); }
+try {
+  let raw = localStorage.getItem(KEY);
+  if (!raw && CC === 'br') raw = localStorage.getItem('city-searcher-edits-v2');
+  if (raw) ed = Object.assign(blank(), JSON.parse(raw));
+}
 catch (e) { console.warn('estado local ilegível, recomeçando', e); }
 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ed)); } catch (e) {} };
@@ -131,7 +139,7 @@ function rebuild() {
       archetypeId: a.archetypeId || null, archetypeResolved: null,
       archetypeInheritedFrom: null, variantIds: [],
       detail: a.detail || {}, lens: {}, assets: [],
-      color: a.color || tintOf(a.id), sourceRef: 'map/edits.json (local)'
+      color: a.color || tintOf(a.id), sourceRef: 'map/edits.' + CC + '.json (local)'
     };
     if (a.parentId) N[a.parentId].childIds.push(a.id);
   }
@@ -282,7 +290,7 @@ function newId(parentId, name) {
   if (!parentId) base = (W.country.code || 'xx').toLowerCase() + '.' + s;
   else {
     const p = N[parentId];
-    base = p.level >= 3 ? (parentId.split('#')[0] + '#' + s) : (parentId + '.' + s);
+    base = p.level >= CITY_LV ? (parentId.split('#')[0] + '#' + s) : (parentId + '.' + s);
   }
   let id = base, i = 2;
   while (N[id] || ed.added.some(a => a.id === id)) id = base + '-' + (i++);
@@ -291,7 +299,7 @@ function newId(parentId, name) {
 
 function addNode(parentId, name, extra) {
   const lvl = parentId ? N[parentId].level + 1 : 0;
-  if (lvl > 5) return null;
+  if (lvl > MAX_LV) return null;
   const id = newId(parentId, name);
   ed.added.push(Object.assign({
     id, parentId: parentId || null, name: name.trim(), level: lvl,
@@ -346,7 +354,7 @@ function drawSide() {
   }
 
   // criar filho do escopo atual — é aqui que se constrói o mapa interno
-  if (scope !== null && N[scope].level < 5) s.appendChild(creatorFor(scope));
+  if (scope !== null && N[scope].level < MAX_LV) s.appendChild(creatorFor(scope));
   else if (scope === null) s.appendChild(creatorFor(null));
 
   const kids = kidsOf(scope);
@@ -417,7 +425,7 @@ function itemFor(id, withPath) {
     if (withPath) { enter(n.parentId); sel = id; renderMap(); drawSide(); return; }
     if (sel === id && n.childIds.length) enter(id); else { sel = id; renderMap(); drawSide(); }
   };
-  b.ondblclick = () => { if (n.childIds.length || n.level < 5) enter(id); };
+  b.ondblclick = () => { if (n.childIds.length || n.level < MAX_LV) enter(id); };
   return b;
 }
 
@@ -458,7 +466,7 @@ function editorFor(id) {
   if (n.kind === 'city' || n.kind === 'district')
     field(d, 'Assinatura', n.signature, v => { patchNode(id, {signature: v || null}); renderMap(); drawSide(); },
       {placeholder: 'identidade de um relance'});
-  if (n.level <= 3)
+  if (n.level <= CITY_LV)
     field(d, 'Arquétipo', n.archetypeId, v => { patchNode(id, {archetypeId: v || null}); renderMap(); drawSide(); },
       {options: [''].concat(Object.keys(W.archetypes).sort())});
 
@@ -506,7 +514,7 @@ function editorFor(id) {
   }
 
   const foot = h('div', 'dfoot');
-  if (n.level < 5) {
+  if (n.level < MAX_LV) {
     const go = h('button', 'ghostbtn', '↳ abrir mapa interno');
     go.onclick = () => enter(id); foot.appendChild(go);
   }
@@ -631,7 +639,7 @@ document.getElementById('edit').onclick = e => {
 const exportBtn = document.getElementById('export');
 exportBtn.onclick = async () => {
   const out = {
-    note: 'Gerado pelo editor de mapa. Salve como map/edits.json — worldbuild.py mescla no próximo build.',
+    note: 'Gerado pelo editor de mapa. Salve como map/edits.' + CC + '.json — worldbuild.py mescla no próximo build.',
     world: W.world,
     added: ed.added, patched: ed.patched, removed: ed.removed,
     rects: Object.fromEntries(Object.entries(ed.rects).map(([k, r]) =>
@@ -654,7 +662,7 @@ exportBtn.onclick = async () => {
       : null;
     if (downloads) {
       try {
-        await downloads.save({filename: 'edits.json', data: blob});
+        await downloads.save({filename: 'edits.' + CC + '.json', data: blob});
         return;
       } catch (err) {
         if (err && err.code === 'declined') return;   // o viewer recusou — não insiste
@@ -664,7 +672,7 @@ exportBtn.onclick = async () => {
     }
     const a = document.createElement('a');
     const url = URL.createObjectURL(blob);
-    a.href = url; a.download = 'edits.json'; a.click();
+    a.href = url; a.download = 'edits.' + CC + '.json'; a.click();
     URL.revokeObjectURL(url);
   } finally {
     exportBtn.disabled = false; exportBtn.textContent = original;

@@ -15,11 +15,14 @@ lenses/{project}.json        Layer 3 — time-stamped project selectors + overla
 docs/saturation-log.md       cost tracking per pass (the reuse curve)
 docs/lista-de-assets.md      Etapa 1 asset spec (pt-BR): resolutions, formats, sizes, slot schema
 docs/arquitetura-mapa.md     how the containment tree drives loading + simulation (pt-BR)
-tools/worldbuild.py          exporter: all layers -> build/world.json + validation report
+tools/research.py            researcher: country code -> draft gazetteer (Wikidata + optional Claude)
+tools/worldbuild.py          exporter: all layers -> build/<cc>/world.json + validation report
 tools/mapper/                world editor: spatial map + full CRUD on localities (see docs/arquitetura-mapa.md)
 tools/viewer/                data inspector (same tree, list form)
 tools/prototype/             turn-based loop prototype for testing candidate verbs
-map/edits.json               optional: nodes/edits/zones made in the editor; merged at build time
+map/edits.<cc>.json          optional: nodes/edits/zones made in the editor; merged at build time
+research/<cc>/               researcher output: draft gazetteer, report, interpretation
+tests/                       python3 -m unittest discover -s tests (no network needed)
 archetypes/_template.md      blank kit for new archetypes
 dossiers/_template.md        blank structure for new hero dossiers
 ```
@@ -35,25 +38,47 @@ dossiers/_template.md        blank structure for new hero dossiers
 ## Tooling
 
 ```bash
-python3 tools/worldbuild.py          # build/world.json + build/viewer.html + build/report.md
-python3 tools/worldbuild.py --check  # validate only; exit 1 on error
+python3 tools/research.py es                # research a new country -> research/es/
+python3 tools/research.py es --interpret    # + archetype suggestions (needs `pip install anthropic`)
+python3 tools/research.py es --promote      # draft -> gazetteer/es.json (never overwrites)
+python3 tools/worldbuild.py                 # every country in gazetteer/ -> build/<cc>/ + build/index.html
+python3 tools/worldbuild.py --country es    # one country
+python3 tools/worldbuild.py --check         # validate only; exit 1 on error
+python3 -m unittest discover -s tests       # tests, offline
 ```
 
-No dependencies (Python 3.11+ stdlib). The exporter merges the gazetteer tree with the
-districts and landmarks parsed out of the dossiers into one containment tree
-(region → state → sub-region → city → district → venue), resolves archetype inheritance,
-applies lens overlays separably, computes the spatial layout, and emits the asset-slot
-manifest. Open `build/mapper.html` directly in a browser — no server needed.
+The exporter and the structural researcher need only Python 3.11+ stdlib. The optional
+`--interpret` step calls Claude through the official SDK:
+`pip install anthropic`, then `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`.
+
+**Researcher.** `research.py <cc>` builds the official administrative tree from Wikidata
+(divisions via P150, ISO 3166-2 codes, population, coordinates, and cities above
+`--min-pop`, attached to their deepest division via P131). That part is deterministic and
+every node carries its Wikidata QID. `--interpret` adds the judgment step of the playbook:
+for each unit at the cultural grain, Claude suggests reuse / variant / new against the
+archetype library. Suggestions land in the draft as `archetypeProposal`, never straight
+into the gazetteer. Every Wikidata answer is cached in `research/<cc>/cache/`, so
+`--offline` re-runs without a network.
+
+**Any country shape.** The number of administrative levels comes from `country.levels` in
+the gazetteer: Brazil has region/state/sub-region above the city, Spain community/province,
+Portugal just district. City, district and venue always sit at the last three levels.
+
+**Exporter.** Merges the gazetteer tree with the districts and landmarks parsed out of the
+dossiers into one containment tree, resolves archetype inheritance, applies lens overlays
+separably, computes the spatial layout, and emits the asset-slot manifest. Open
+`build/<cc>/mapper.html` (or `build/index.html`) directly in a browser — no server needed.
 
 **Core vs. lens.** The core is the place researcher: a tree of localities, classified by
 level, with their characteristics. That part is country- and project-agnostic. Interaction
 pins, clubs and match events are a *lens* — toggleable in the mapper and deletable from
-disk without breaking the core. A different project reuses the same tree with a different
-lens. See `docs/arquitetura-mapa.md`.
+disk without breaking the core. A lens applies to a country when it declares
+`lens.country` or when its entries point at that country's cities. See
+`docs/arquitetura-mapa.md`.
 
 ## How to add a new country
 
-Follow the Quick-Start Card at the end of `playbook.md`: find the official divisions → declare levels → locate the cultural grain → build the lens → archetype passes (reuse > variant > new) → hero dossiers → track saturation.
+Start with `python3 tools/research.py <cc>`: it automates the first two moves (official divisions, levels) and, with `--interpret`, drafts the cultural-grain assignments of the third. Then follow the Quick-Start Card at the end of `playbook.md`: find the official divisions → declare levels → locate the cultural grain → build the lens → archetype passes (reuse > variant > new) → hero dossiers → track saturation.
 
 ## Invariants (do not break)
 

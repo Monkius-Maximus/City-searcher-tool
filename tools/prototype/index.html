@@ -148,6 +148,8 @@ if(!W){document.getElementById('stage').innerHTML=
 const N = W.nodes;
 const KIND={region:'região',state:'estado',subregion:'sub-região',city:'cidade',
             district:'bairro',venue:'local'};
+// rótulos dos níveis administrativos vêm do país (província, distrito, comunidade…)
+W.levelNames.forEach((k,i)=>{ const l=(W.country.levels||[])[i]; if(l && k!=='district' && k!=='venue') KIND[k]=l; });
 
 /* ── modos: os três verbos candidatos ────────────────────────────────
    Mesmos dados, mesma árvore. Muda o recurso, o nível em que se age e o
@@ -155,19 +157,19 @@ const KIND={region:'região',state:'estado',subregion:'sub-região',city:'cidade
 const MODES={
   torcida:{
     nome:'Torcida', sub:'life-sim · age no LOCAL',
-    recurso:'Tempo', porSemana:3, actLevel:5,
+    recurso:'Tempo', porSemana:3, actKind:'venue',
     explica:'Você gasta tempo nos locais. Cada ação constrói vínculo com o bairro e perícia no tipo de atividade.',
     ganho:(a)=>({vinculo:a.cadence!=='any'?9:6, pericia:1})
   },
   matchday:{
     nome:'Dia de Jogo', sub:'tycoon · age no BAIRRO',
-    recurso:'Verba', porSemana:4, actLevel:4,
+    recurso:'Verba', porSemana:4, actKind:'district',
     explica:'Você investe nos bairros para dar conta do fluxo de torcida. Locais viram capacidade e transporte.',
     ganho:(a)=>({capacidade:a.kind==='transit'?12:7, pericia:0})
   },
   campanha:{
     nome:'Campanha', sub:'estratégia · age na CIDADE',
-    recurso:'Influência', porSemana:2, actLevel:3,
+    recurso:'Influência', porSemana:2, actKind:'city',
     explica:'Você age só no mapa nacional. Os locais nunca são visitados — viram um somatório de modificadores.',
     ganho:()=>({influencia:10, pericia:0})
   }
@@ -212,15 +214,15 @@ function diz(html,cls){log.unshift({html,cls:cls||''});}
    exatamente isso que queremos descobrir. */
 function acoesDe(id){
   if(id===null) return [];
-  const n=N[id], lvl=MODES[modo].actLevel, out=[];
+  const n=N[id], kind=MODES[modo].actKind, out=[];
   const colher=(no)=>{
     for(const a of (no.detail&&no.detail.actions)||[])
       out.push({...a, origem:no.id, origemNome:no.name});
   };
-  if(n.level===lvl) {
+  if(n.kind===kind) {
     colher(n);
     // níveis acima do local agregam as ações dos descendentes
-    if(lvl<5){ const pilha=[...n.childIds];
+    if(kind!=='venue'){ const pilha=[...n.childIds];
       while(pilha.length){ const c=N[pilha.pop()]; colher(c); pilha.push(...c.childIds); } }
   }
   return out;
@@ -314,12 +316,12 @@ function drawStage(){
   st.appendChild(p);
 
   st.appendChild(E('h2','scope',scope===null?'Brasil':N[scope].name));
-  const lvl=MODES[modo].actLevel;
+  const kind=MODES[modo].actKind;
   const sub=E('p','sub');
   sub.textContent = scope===null
-    ? `Você age no nível ${lvl} (${KIND[W.levelNames[lvl]]}). Desça a árvore até lá.`
+    ? `Você age em: ${KIND[kind]}. Desça a árvore até lá.`
     : `${KIND[N[scope].kind]} · nível ${N[scope].level}` +
-      (N[scope].level===lvl?' — você pode agir aqui.':` — desça até o nível ${lvl} para agir.`);
+      (N[scope].kind===kind?' — você pode agir aqui.':` — desça até ${KIND[kind]} para agir.`);
   st.appendChild(sub);
 
   const acoes=acoesDe(scope);

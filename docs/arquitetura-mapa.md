@@ -144,10 +144,10 @@ O ponto que costuma ser feito errado: **a vista de mapa não deve ser uma cena d
 
 | Saída | Para que serve |
 |---|---|
-| `build/world.json` | a árvore inteira, com herança resolvida e overlays de lente aplicados — é o que a engine consome |
-| `build/viewer.html` | visualizador self-contained: abre com duplo clique, sem servidor |
+| `build/<país>/world.json` | a árvore inteira, com herança resolvida e overlays de lente aplicados — é o que a engine consome |
+| `build/<país>/viewer.html` | visualizador self-contained: abre com duplo clique, sem servidor |
 | `build/world.data.js` | o mesmo bundle para `tools/viewer/index.html` durante o desenvolvimento |
-| `build/report.md` | validações: erros, avisos e notas |
+| `build/<país>/report.md` | validações: erros, avisos e notas |
 
 `tools/prototype/` — protótipo jogável de turnos sobre os mesmos dados. Ver §9.
 
@@ -202,7 +202,7 @@ Os avisos que valem ação:
 
 ## 9. Protótipo de loop — testando qual jogo isso deveria ser
 
-`build/prototype.html` (fonte em `tools/prototype/`) é um jogo de turnos jogável sobre os dados reais. Ele existe para responder uma pergunta que nenhuma quantidade de documento responde: **o conteúdo já escrito nos dossiês gera jogo?**
+`build/<país>/prototype.html` (fonte em `tools/prototype/`) é um jogo de turnos jogável sobre os dados reais. Ele existe para responder uma pergunta que nenhuma quantidade de documento responde: **o conteúdo já escrito nos dossiês gera jogo?**
 
 ### De onde vêm as ações
 
@@ -255,7 +255,7 @@ Isso não é detalhe de protótipo — é requisito do jogo real. Num mapa com 5
 
 ## 10. O mapa interativo (`tools/mapper/`)
 
-`build/mapper.html` é a interface gráfica espacial. Diferente do `viewer` — que lista a árvore — aqui **cada localidade é uma área desenhada no mapa**, e o aninhamento da árvore é literalmente aninhamento espacial: o retângulo de Salvador fica dentro do da Metropolitana, que fica dentro da Bahia, que fica dentro do Nordeste.
+`build/<país>/mapper.html` é a interface gráfica espacial. Diferente do `viewer` — que lista a árvore — aqui **cada localidade é uma área desenhada no mapa**, e o aninhamento da árvore é literalmente aninhamento espacial: o retângulo de Salvador fica dentro do da Metropolitana, que fica dentro da Bahia, que fica dentro do Nordeste.
 
 ### Zoom contínuo, sem menu
 
@@ -275,8 +275,8 @@ O peso ainda importa na **ordem** e no tamanho relativo por tier (`hero` pesa 6,
 
 1. Ligue `✎ Editar zonas`
 2. Arraste as zonas, redimensione pelo canto
-3. `⤓ Exportar layout` baixa um `layout.br.json`
-4. Salve em `map/layout.br.json`
+3. `⤓ Exportar layout` baixa um `edits.<país>.json`
+4. Salve em `map/edits.<país>.json`
 
 No próximo build, **as zonas que você moveu são preservadas e todo o resto é gerado ao redor delas** — inclusive os filhos, que se re-organizam dentro do novo retângulo do pai. Testado: mover o Nordeste reposiciona Bahia, Pernambuco e Ceará dentro dele automaticamente. É isso que faz o desenho ser incremental em vez de tudo-ou-nada.
 
@@ -310,12 +310,12 @@ A versão anterior só desenhava o que já existia nos arquivos. Agora o mapa **
 ### As três camadas de estado
 
 ```
-WORLD (build/world.json)   base gerada por worldbuild.py — pesquisa + dossiês
+WORLD (build/<país>/world.json)   base gerada por worldbuild.py — pesquisa + dossiês
 ed    (localStorage)       suas edições pendentes: added / patched / removed / rects
 N     (derivado)           a árvore final que a tela desenha
 ```
 
-`Exportar` baixa `edits.json`; salvando em `map/edits.json`, o próximo build mescla tudo. **A pesquisa em markdown nunca é sobrescrita** — as duas fontes compõem, e cada nó carrega no campo `sourceRef` de onde veio.
+`Exportar` baixa `edits.<país>.json`; salvando em `map/`, o próximo build mescla tudo. **A pesquisa em markdown nunca é sobrescrita** — as duas fontes compõem, e cada nó carrega no campo `sourceRef` de onde veio.
 
 O contador `edições` no HUD mostra quantas alterações estão pendentes de exportação. `↺` descarta as locais sem tocar no que já está no repositório.
 

@@ -5,8 +5,9 @@ worldbuild — exportador do World City Map System.
 Lê os dados canônicos do repositório (gazetteer + archetypes + dossiers + lenses)
 e emite um único bundle navegável para o visualizador e para a engine.
 
-    python3 tools/worldbuild.py            # gera build/world.json + build/report.md
-    python3 tools/worldbuild.py --check    # só valida, não escreve (exit 1 se falhar)
+    python3 tools/worldbuild.py                # todos os países em gazetteer/*.json
+    python3 tools/worldbuild.py --country es   # só um país -> build/es/
+    python3 tools/worldbuild.py --check        # só valida, não escreve (exit 1 se falhar)
 
 Sem dependências externas — stdlib apenas.
 
@@ -14,7 +15,12 @@ A ideia central: o gazetteer para na cidade (nível 3), mas bairros e locais
 existem nos dossiês em markdown. Este exportador junta os dois numa ÁRVORE ÚNICA
 de contenção, do país até o edifício:
 
-    0 região → 1 estado → 2 sub-região → 3 cidade → 4 bairro → 5 local
+    divisões administrativas do país → cidade → bairro → local
+
+O número de níveis administrativos vem do próprio país (`country.levels` no
+gazetteer): o Brasil tem região/estado/sub-região, a Espanha comunidade/província,
+Portugal só distrito. A cidade é sempre o último nível declarado; bairro e local
+ficam logo abaixo dela.
 
 É essa árvore que o visualizador percorre, e é ela que responde "como o jogo
 mantém cada localidade contida nas suas próprias interações" (ver docs/arquitetura-mapa.md).
@@ -33,7 +39,32 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 
-LEVEL_NAMES = ["region", "state", "subregion", "city", "district", "venue"]
+def kind_for_level(level: int, city_level: int) -> str:
+    """Tipo interno de um nó pelo nível, relativo ao nível da cidade do país.
+
+    Brasil (cidade no nível 3): region, state, subregion, city, district, venue.
+    Espanha (cidade no nível 2): region, subregion, city, district, venue.
+    O penúltimo nível administrativo é sempre `subregion`: é onde, por convenção
+    do playbook, o arquétipo costuma ser declarado."""
+    if level == city_level:
+        return "city"
+    if level == city_level + 1:
+        return "district"
+    if level >= city_level + 2:
+        return "venue"
+    if level == 0:
+        return "region"
+    if level == city_level - 1:
+        return "subregion"
+    return "state"
+
+
+def level_names(city_level: int) -> list[str]:
+    return [kind_for_level(i, city_level) for i in range(city_level + 3)]
+
+
+def countries_available() -> list[str]:
+    return sorted(p.stem for p in (ROOT / "gazetteer").glob("*.json"))
 
 # ─────────────────────────────────────────────────────────────────────────────
 # utilidades
@@ -354,10 +385,17 @@ def parse_dossier(path: Path, rep: Report) -> dict:
     return doc
 
 
-def parse_lenses(rep: Report) -> dict[str, dict]:
+def parse_lenses(rep: Report, cc: str) -> dict[str, dict]:
+    """Lentes que tocam este país: declaradas com `lens.country`, ou com alguma
+    entrada cujo cityId começa pelo código do país."""
     out = {}
     for path in sorted((ROOT / "lenses").glob("*.json")):
-        out[path.stem] = json.loads(path.read_text(encoding="utf-8"))
+        lens = json.loads(path.read_text(encoding="utf-8"))
+        declared = (lens.get("lens") or {}).get("country")
+        touches = any(str(e.get("cityId", "")).startswith(cc + ".")
+                      for e in lens.get("entries", []))
+        if declared == cc or (declared is None and touches):
+            out[path.stem] = lens
     return out
 
 
@@ -366,13 +404,13 @@ def parse_lenses(rep: Report) -> dict[str, dict]:
 # ─────────────────────────────────────────────────────────────────────────────
 
 
-def apply_edits(nodes: dict[str, "Node"], rep: Report) -> None:
-    """Aplica map/edits.json — as alterações feitas no editor de mapa.
+def apply_edits(nodes: dict[str, "Node"], rep: Report, cc: str, city_level: int) -> None:
+    """Aplica map/edits.<país>.json — as alterações feitas no editor de mapa.
 
     Não destrói nada do que foi pesquisado: markdown e gazetteer continuam sendo
     a fonte da pesquisa; este arquivo carrega o que foi construído no mapa
     (bairros, locais, renomeações, remoções). Os dois compõem."""
-    f = ROOT / "map" / "edits.json"
+    f = ROOT / "map" / f"edits.{cc}.json"
     if not f.exists():
         return
     ed = json.loads(f.read_text(encoding="utf-8"))
@@ -402,12 +440,12 @@ def apply_edits(nodes: dict[str, "Node"], rep: Report) -> None:
         lvl = entry.get("level", (nodes[parent].level + 1) if parent else 0)
         nodes[nid] = Node(
             id=nid, name=entry["name"], level=lvl,
-            kind=entry.get("kind", LEVEL_NAMES[min(lvl, 5)]),
+            kind=entry.get("kind") or kind_for_level(lvl, city_level),
             parentId=parent,
             tier=entry.get("tier"), signature=entry.get("signature"),
             archetypeId=entry.get("archetypeId"),
             detail=entry.get("detail", {}),
-            color=tint(nid), sourceRef="map/edits.json",
+            color=tint(nid), sourceRef=f"map/edits.{cc}.json",
         )
         if parent:
             nodes[parent].childIds.append(nid)
@@ -423,14 +461,19 @@ def apply_edits(nodes: dict[str, "Node"], rep: Report) -> None:
 
     counts = (len(ed.get("added", [])), len(ed.get("patched") or {}), len(ed.get("removed", [])))
     if any(counts):
-        rep.note(f"edits.json aplicado: +{counts[0]} adicionado(s), "
+        rep.note(f"edits.{cc}.json aplicado: +{counts[0]} adicionado(s), "
                  f"~{counts[1]} alterado(s), -{counts[2]} removido(s)")
 
 
-def build_tree(rep: Report) -> tuple[dict[str, Node], dict, dict, dict]:
-    gaz = json.loads((ROOT / "gazetteer" / "br.json").read_text(encoding="utf-8"))
+def build_tree(rep: Report, cc: str) -> tuple[dict[str, Node], dict, dict, dict, dict]:
+    gaz_file = ROOT / "gazetteer" / f"{cc}.json"
+    gaz = json.loads(gaz_file.read_text(encoding="utf-8"))
+    country = gaz["country"]
+    city_level = len(country.get("levels") or []) - 1
+    if city_level < 0:
+        raise SystemExit(f"{gaz_file}: country.levels vazio — declare os níveis do país")
     archetypes = parse_archetypes(rep)
-    lenses = parse_lenses(rep)
+    lenses = parse_lenses(rep, cc)
 
     nodes: dict[str, Node] = {}
     for p in gaz["places"]:
@@ -439,7 +482,7 @@ def build_tree(rep: Report) -> tuple[dict[str, Node], dict, dict, dict]:
             id=p["id"],
             name=p["name"],
             level=lvl,
-            kind=LEVEL_NAMES[lvl],
+            kind=p.get("kind") or kind_for_level(lvl, city_level),
             parentId=p.get("parentId"),
             tier=p.get("tier"),
             signature=p.get("signature"),
@@ -448,7 +491,7 @@ def build_tree(rep: Report) -> tuple[dict[str, Node], dict, dict, dict]:
             archetypeId=p.get("archetypeId"),
             variantIds=p.get("variantIds", []) or [],
             color=tint(p["id"]),
-            sourceRef="gazetteer/br.json",
+            sourceRef=f"gazetteer/{cc}.json",
         )
 
     # V-estrutura: pai único e existente
@@ -478,9 +521,7 @@ def build_tree(rep: Report) -> tuple[dict[str, Node], dict, dict, dict]:
     # dossiês → bairros (nível 4) e locais (nível 5)
     dossiers: dict[str, dict] = {}
     declared_by_file: dict[str, str] = {}
-    for path in sorted((ROOT / "dossiers").glob("*.md")):
-        if path.stem == "_template":
-            continue
+    for path in sorted((ROOT / "dossiers").glob(f"{cc}.*.md")):
         doc = parse_dossier(path, rep)
         target = doc.get("declaredId")
         if target and target in nodes:
@@ -522,7 +563,7 @@ def build_tree(rep: Report) -> tuple[dict[str, Node], dict, dict, dict]:
             nodes[did] = Node(
                 id=did,
                 name=d["name"],
-                level=4,
+                level=city.level + 1,
                 kind="district",
                 parentId=host,
                 summary=d["description"][:400],
@@ -554,7 +595,7 @@ def build_tree(rep: Report) -> tuple[dict[str, Node], dict, dict, dict]:
             nodes[vid] = Node(
                 id=vid,
                 name=lm["name"],
-                level=5,
+                level=city.level + 2,
                 kind="venue",
                 parentId=parent,
                 summary=f.get("Cultural Significance", "")[:400],
@@ -630,14 +671,14 @@ def build_tree(rep: Report) -> tuple[dict[str, Node], dict, dict, dict]:
                 f"IDs divergentes entre lente e gazetteer (ver docs/lista-de-assets.md §8.6)"
             )
 
-    apply_edits(nodes, rep)
+    apply_edits(nodes, rep, cc, city_level)
 
     # segunda passada: bairros e locais só existem agora, e também herdam (§4)
     for n in nodes.values():
         if not n.archetypeResolved:
             resolve_archetype(n)
 
-    return nodes, archetypes, lenses, dossiers
+    return nodes, archetypes, lenses, dossiers, country
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -872,7 +913,7 @@ def validate(nodes: dict[str, Node], archetypes: dict, lenses: dict, rep: Report
     # separabilidade da lente (invariante 3 do README)
     leaked = [
         n.id for n in nodes.values()
-        if n.kind == "venue" and n.detail.get("fromLens") and n.level == 5
+        if n.kind == "venue" and n.detail.get("fromLens")
     ]
     if leaked:
         rep.note(
@@ -901,20 +942,17 @@ def write_report(rep: Report, stats: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="Exportador do World City Map System")
-    ap.add_argument("--check", action="store_true", help="valida sem escrever; exit 1 se houver erro")
-    ap.add_argument("--out", default=str(BUILD), help="diretório de saída")
-    args = ap.parse_args()
-
+def build_country(cc: str, out: Path, check: bool) -> tuple[int, str]:
+    """Um build completo de um país. Devolve (número de erros, resumo de uma linha)."""
     rep = Report()
-    nodes, archetypes, lenses, dossiers = build_tree(rep)
+    nodes, archetypes, lenses, dossiers, country = build_tree(rep, cc)
+    city_level = len(country["levels"]) - 1
     manifest = attach_assets(nodes)
     validate(nodes, archetypes, lenses, rep)
 
     # geometria do mapa: edições salvas à mão vencem o layout gerado
     saved = {}
-    for fname in ("layout.br.json", "edits.json"):
+    for fname in (f"layout.{cc}.json", f"edits.{cc}.json"):
         f = ROOT / "map" / fname
         if f.exists():
             saved.update(json.loads(f.read_text(encoding="utf-8")).get("rects", {}) or {})
@@ -940,11 +978,11 @@ def main() -> int:
 
     world = {
         "schema": 1,
-        "country": json.loads((ROOT / "gazetteer" / "br.json").read_text(encoding="utf-8"))["country"],
-        "levelNames": LEVEL_NAMES,
+        "country": country,
+        "levelNames": level_names(city_level),
         "world": {"w": WORLD_W, "h": WORLD_H},
         "layout": layout,
-        "roots": sorted(n.id for n in nodes.values() if n.parentId is None),
+        "roots": roots,
         "nodes": {nid: asdict(n) for nid, n in sorted(nodes.items())},
         "archetypes": archetypes,
         "lenses": {k: {"id": v["lens"]["id"], "description": v["lens"]["description"],
@@ -955,19 +993,17 @@ def main() -> int:
     }
 
     report_md = write_report(rep, stats)
-
-    if args.check:
+    summary = (f"{cc}: {len(nodes)} nós, {len(layout)} zonas, "
+               f"{len(rep.errors)} erro(s), {len(rep.warnings)} aviso(s)")
+    if check:
         print(report_md)
-        return 1 if rep.errors else 0
+        return len(rep.errors), summary
 
-    out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "world.json").write_text(
-        json.dumps(world, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
+    (out / "world.json").write_text(json.dumps(world, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "report.md").write_text(report_md, encoding="utf-8")
 
-    # bundle para o visualizador em tools/viewer/ (carrega via <script src>)
+    # bundle para os visualizadores em tools/*/ (carregam via <script src>)
     data_js = "window.WORLD = " + json.dumps(world, ensure_ascii=False) + ";\n"
     (out / "world.data.js").write_text(data_js, encoding="utf-8")
 
@@ -988,13 +1024,57 @@ def main() -> int:
                     "<script>" + appjs.read_text(encoding="utf-8") + "</script>",
                 )
             (out / dst).write_text(html, encoding="utf-8")
+    return len(rep.errors), summary
 
-    print(f"✓ build/world.json      {len(nodes)} nós ({stats['slots de asset']} slots)")
-    print(f"✓ build/world.data.js   bundle p/ tools/viewer/index.html")
-    print(f"✓ build/viewer.html     visualizador self-contained (abra com duplo clique)")
-    print(f"✓ build/mapper.html     mapa espacial editável ({len(layout)} zonas)")
-    print(f"✓ build/report.md       {len(rep.errors)} erro(s), {len(rep.warnings)} aviso(s)")
-    return 1 if rep.errors else 0
+
+def write_index(built: list[tuple[str, str]], base: Path) -> None:
+    """build/index.html: uma página com os países construídos."""
+    rows = "\n".join(
+        f'<li><b>{name}</b> <code>{cc}</code> — '
+        f'<a href="{cc}/mapper.html">mapa</a> · <a href="{cc}/viewer.html">dados</a> · '
+        f'<a href="{cc}/prototype.html">protótipo</a> · <a href="{cc}/report.md">relatório</a></li>'
+        for cc, name in built)
+    base.joinpath("index.html").write_text(
+        '<!doctype html><meta charset="utf-8"><title>City Searcher — países</title>'
+        '<body style="font:15px/1.6 system-ui;max-width:720px;margin:40px auto;padding:0 16px">'
+        f'<h1>City Searcher</h1><ul>{rows}</ul></body>', encoding="utf-8")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Exportador do World City Map System")
+    ap.add_argument("--country", action="append", metavar="CC",
+                    help="código do país (nome do arquivo em gazetteer/); repita para vários. "
+                         "Sem isso, constrói todos.")
+    ap.add_argument("--check", action="store_true", help="valida sem escrever; exit 1 se houver erro")
+    ap.add_argument("--out", default=str(BUILD), help="diretório base de saída (um subdiretório por país)")
+    args = ap.parse_args()
+
+    available = countries_available()
+    wanted = [c.lower() for c in (args.country or available)]
+    missing = [c for c in wanted if c not in available]
+    if missing:
+        print(f"sem gazetteer para: {', '.join(missing)}. Disponíveis: {', '.join(available) or 'nenhum'}.\n"
+              f"Para um país novo: python3 tools/research.py {missing[0]}", file=sys.stderr)
+        return 2
+
+    base = Path(args.out)
+    errors, built = 0, []
+    for cc in wanted:
+        n_err, summary = build_country(cc, base / cc, args.check)
+        errors += n_err
+        print(("✗ " if n_err else "✓ ") + summary + ("" if args.check else f"  → {base / cc}/"))
+        name = json.loads((ROOT / "gazetteer" / f"{cc}.json").read_text(encoding="utf-8"))["country"]["name"]
+        built.append((cc, name))
+
+    if not args.check:
+        write_index(built, base)
+        # os visualizadores em tools/*/index.html leem build/world.data.js durante o
+        # desenvolvimento; só há um "atual" quando se constrói um país só
+        if len(wanted) == 1:
+            (base / "world.data.js").write_text(
+                (base / wanted[0] / "world.data.js").read_text(encoding="utf-8"), encoding="utf-8")
+        print(f"✓ {base}/index.html  abre os {len(built)} país(es)")
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":

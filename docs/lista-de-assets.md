@@ -369,7 +369,7 @@ Esta lista **não deve virar uma planilha paralela que apodrece**. Ela é um *es
 | `build/db/landmarks.json` | landmarks extraídos dos dossiês, com slug gerado, tipo, função de gameplay e image prompt |
 | `build/db/lens.<id>.json` | overlay da lente, separável (invariante 3) |
 | **`build/assets.manifest.json`** | **o coração:** todo slot esperado, seu caminho, seu status, sua origem de herança |
-| `build/report.md` | relatório de validação (§8.5) |
+| `build/<país>/report.md` | relatório de validação (§8.5) |
 
 ### 8.3 Formato do slot
 
