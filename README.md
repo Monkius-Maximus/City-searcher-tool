@@ -15,6 +15,7 @@ lenses/{project}.json        Layer 3 — time-stamped project selectors + overla
 docs/saturation-log.md       cost tracking per pass (the reuse curve)
 docs/lista-de-assets.md      Etapa 1 asset spec (pt-BR): resolutions, formats, sizes, slot schema
 docs/arquitetura-mapa.md     how the containment tree drives loading + simulation (pt-BR)
+docs/biblioteca-offline.md   offline knowledge library (Wikipedia/Wikidata dumps, local LLM): investigation (pt-BR)
 tools/research.py            researcher: country code -> draft gazetteer (Wikidata + optional Claude)
 tools/worldbuild.py          exporter: all layers -> build/<cc>/world.json + validation report
 tools/mapper/                world editor: spatial map + full CRUD on localities (see docs/arquitetura-mapa.md)
