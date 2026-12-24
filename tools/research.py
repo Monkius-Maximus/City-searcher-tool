@@ -578,8 +578,11 @@ def main(argv: list[str] | None = None, source=None) -> int:
                     help="níveis administrativos abaixo do país (padrão 2)")
     ap.add_argument("--min-pop", type=int, default=100_000,
                     help="população mínima para uma cidade entrar (padrão 100000)")
-    ap.add_argument("--settlement", default="Q515",
-                    help="classe do Wikidata que conta como cidade (padrão Q515, 'cidade')")
+    # Município, não Q515 ('cidade'): na Espanha, por exemplo, Bilbao ou Vigo são só
+    # 'municipio de España', e o Q515 fica em itens de núcleo urbano ('Ciudad de Madrid')
+    # que duplicam o município. O município é a unidade que tem a população oficial.
+    ap.add_argument("--settlement", default="Q15284",
+                    help="classe do Wikidata que conta como cidade (padrão Q15284, 'município')")
     ap.add_argument("--lang", help="língua dos nomes (padrão: a língua oficial do país)")
     ap.add_argument("--offline", action="store_true", help="usa só o cache, sem rede")
     ap.add_argument("--interpret", action="store_true",

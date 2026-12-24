@@ -66,7 +66,7 @@ class TestStructure(unittest.TestCase):
     def setUp(self):
         self.src = FakeWikidata()
         self.res = research.research_structure(self.src, "zz", depth=2, min_pop=100_000,
-                                               settlement="Q515", lang=None)
+                                               settlement="Q15284", lang=None)
         self.gaz = research.to_gazetteer(self.res, "2026-01-01")
         self.by_name = {}
         for p in self.gaz["places"]:
@@ -127,7 +127,11 @@ class TestEndToEnd(unittest.TestCase):
         shutil.rmtree(self.tmp)
 
     def test_research_promote_build(self):
-        self.assertEqual(research.main(["zz"], source=FakeWikidata()), 0)
+        src = FakeWikidata()
+        self.assertEqual(research.main(["zz"], source=src), 0)
+        # por padrão, cidade = município (Q15284), não Q515
+        cities_query = next(q for q in src.queries if "# city-searcher: cities" in q)
+        self.assertIn("wdt:P279* wd:Q15284 .", cities_query)
         self.assertTrue((self.tmp / "research/zz/gazetteer.draft.json").exists())
         self.assertTrue((self.tmp / "research/zz/report.md").exists())
         self.assertEqual(research.main(["zz", "--promote"]), 0)
