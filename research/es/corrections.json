@@ -1,0 +1,21 @@
+{
+ "remove": [
+  {"id": "Q191011", "why": "No Wikidata as plazas de soberanía são 'territorio dependiente' e 'territorio disputado' sem código ISO, não uma comunidade autônoma."},
+  {"id": "Q12225", "why": "No Wikidata Murcia (Q12225) é só 'municipio de España' e a província é Q24271891 (ES-MU), então ela volta como cidade."}
+ ],
+ "add": [
+  {"name": "provincia de Cantabria", "parent": "Q3946", "wikidata": "Q31920747", "iso": "ES-S", "coord": [43.16667, -4.0],
+   "why": "Cantabria é comunidade uniprovincial e o Wikidata tem a província como item próprio (Q31920747, 'provincia de España', ES-S), sem população declarada."},
+  {"name": "provincia de Navarra", "parent": "Q4018", "wikidata": "Q24004404", "iso": "ES-NA", "coord": [42.8233, -1.65138],
+   "why": "Navarra é comunidade uniprovincial e o Wikidata tem a província como item próprio (Q24004404, 'provincia de España', ES-NA), sem população declarada."},
+  {"name": "La Rioja", "parent": "Q5727", "wikidata": "Q31844097",
+   "why": "La Rioja é comunidade uniprovincial e o Wikidata tem a província como item próprio (Q31844097, 'provincia de España'), mas sem código ISO, população nem coordenada."},
+  {"name": "provincia de Baleares", "parent": "Q107356467", "wikidata": "Q107356469", "iso": "ES-PM", "population": 1149460, "coord": [39.60992, 3.02948],
+   "why": "Baleares é comunidade uniprovincial e a província é o item Q107356469 (ES-PM), embora o Wikidata o marque só como 'provincia histórica' dissolvida em 1982."}
+ ],
+ "accept": [
+  {"id": "Q5823", "why": "Ceuta é 'ciudad autónoma de España', divisão de primeiro nível sem províncias, então fica no nível 0 sem filhos."},
+  {"id": "Q5831", "why": "Melilla é 'ciudad autónoma de España', divisão de primeiro nível sem províncias, então fica no nível 0 sem filhos."},
+  {"id": "Q4018", "why": "Navarra é 'comunidad foral', que no Wikidata é subclasse de 'comunidad autónoma'."}
+ ]
+}

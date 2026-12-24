@@ -259,13 +259,6 @@
    ]
   },
   {
-   "id": "es.plaza-de-soberania",
-   "level": 0,
-   "parentId": null,
-   "name": "plaza de soberanía",
-   "wikidata": "Q191011"
-  },
-  {
    "id": "es.pais-vasco.guipuzcoa",
    "level": 1,
    "parentId": "es.pais-vasco",
@@ -279,6 +272,14 @@
    ]
   },
   {
+   "id": "es.la-rioja.la-rioja",
+   "level": 1,
+   "parentId": "es.la-rioja",
+   "name": "La Rioja",
+   "wikidata": "Q31844097",
+   "note": "La Rioja é comunidade uniprovincial e o Wikidata tem a província como item próprio (Q31844097, 'provincia de España'), mas sem código ISO, população nem coordenada."
+  },
+  {
    "id": "es.canarias.las-palmas",
    "level": 1,
    "parentId": "es.canarias",
@@ -289,18 +290,6 @@
    "coord": [
     28.33333,
     -14.33333
-   ]
-  },
-  {
-   "id": "es.region-de-murcia.murcia",
-   "level": 1,
-   "parentId": "es.region-de-murcia",
-   "name": "Murcia",
-   "wikidata": "Q12225",
-   "population": 486453,
-   "coord": [
-    37.98333,
-    -1.13028
    ]
   },
   {
@@ -394,6 +383,20 @@
    ]
   },
   {
+   "id": "es.islas-baleares.provincia-de-baleares",
+   "level": 1,
+   "parentId": "es.islas-baleares",
+   "name": "provincia de Baleares",
+   "wikidata": "Q107356469",
+   "iso": "ES-PM",
+   "population": 1149460,
+   "coord": [
+    39.60992,
+    3.02948
+   ],
+   "note": "Baleares é comunidade uniprovincial e a província é o item Q107356469 (ES-PM), embora o Wikidata o marque só como 'provincia histórica' dissolvida em 1982."
+  },
+  {
    "id": "es.cataluna.provincia-de-barcelona",
    "level": 1,
    "parentId": "es.cataluna",
@@ -418,6 +421,19 @@
     42.38333,
     -3.66667
    ]
+  },
+  {
+   "id": "es.cantabria.provincia-de-cantabria",
+   "level": 1,
+   "parentId": "es.cantabria",
+   "name": "provincia de Cantabria",
+   "wikidata": "Q31920747",
+   "iso": "ES-S",
+   "coord": [
+    43.16667,
+    -4.0
+   ],
+   "note": "Cantabria é comunidade uniprovincial e o Wikidata tem a província como item próprio (Q31920747, 'provincia de España', ES-S), sem população declarada."
   },
   {
    "id": "es.comunidad-valenciana.provincia-de-castellon",
@@ -653,6 +669,19 @@
    ]
   },
   {
+   "id": "es.navarra.provincia-de-navarra",
+   "level": 1,
+   "parentId": "es.navarra",
+   "name": "provincia de Navarra",
+   "wikidata": "Q24004404",
+   "iso": "ES-NA",
+   "coord": [
+    42.8233,
+    -1.65138
+   ],
+   "note": "Navarra é comunidade uniprovincial e o Wikidata tem a província como item próprio (Q24004404, 'provincia de España', ES-NA), sem população declarada."
+  },
+  {
    "id": "es.galicia.provincia-de-orense",
    "level": 1,
    "parentId": "es.galicia",
@@ -874,9 +903,9 @@
    ]
   },
   {
-   "id": "es.comunidad-de-madrid.madrid",
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.madrid",
    "level": 2,
-   "parentId": "es.comunidad-de-madrid",
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
    "name": "Madrid",
    "wikidata": "Q2807",
    "population": 3506730,
@@ -952,9 +981,23 @@
    "tier": "generic"
   },
   {
-   "id": "es.islas-baleares.palma-de-mallorca",
+   "id": "es.region-de-murcia.provincia-de-murcia.murcia",
    "level": 2,
-   "parentId": "es.islas-baleares",
+   "parentId": "es.region-de-murcia.provincia-de-murcia",
+   "name": "Murcia",
+   "wikidata": "Q12225",
+   "population": 486453,
+   "coord": [
+    37.98333,
+    -1.13028
+   ],
+   "tier": "generic",
+   "note": "restaurada como cidade: No Wikidata Murcia (Q12225) é só 'municipio de España' e a província é Q24271891 (ES-MU), então ela volta como cidade."
+  },
+  {
+   "id": "es.islas-baleares.provincia-de-baleares.palma-de-mallorca",
+   "level": 2,
+   "parentId": "es.islas-baleares.provincia-de-baleares",
    "name": "Palma de Mallorca",
    "wikidata": "Q8826",
    "population": 434786,
@@ -1173,9 +1216,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.region-de-murcia.cartagena",
+   "id": "es.region-de-murcia.provincia-de-murcia.cartagena",
    "level": 2,
-   "parentId": "es.region-de-murcia",
+   "parentId": "es.region-de-murcia.provincia-de-murcia",
    "name": "Cartagena",
    "wikidata": "Q162615",
    "population": 221398,
@@ -1186,9 +1229,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.comunidad-de-madrid.mostoles",
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.mostoles",
    "level": 2,
-   "parentId": "es.comunidad-de-madrid",
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
    "name": "Móstoles",
    "wikidata": "Q187826",
    "population": 214817,
@@ -1225,9 +1268,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.navarra.pamplona",
+   "id": "es.navarra.provincia-de-navarra.pamplona",
    "level": 2,
-   "parentId": "es.navarra",
+   "parentId": "es.navarra.provincia-de-navarra",
    "name": "Pamplona",
    "wikidata": "Q10282",
    "population": 209094,
@@ -1264,9 +1307,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.comunidad-de-madrid.leganes",
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.leganes",
    "level": 2,
-   "parentId": "es.comunidad-de-madrid",
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
    "name": "Leganés",
    "wikidata": "Q77433",
    "population": 195734,
@@ -1277,9 +1320,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.comunidad-de-madrid.getafe",
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.getafe",
    "level": 2,
-   "parentId": "es.comunidad-de-madrid",
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
    "name": "Getafe",
    "wikidata": "Q8802",
    "population": 193238,
@@ -1290,9 +1333,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.comunidad-de-madrid.fuenlabrada",
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.fuenlabrada",
    "level": 2,
-   "parentId": "es.comunidad-de-madrid",
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
    "name": "Fuenlabrada",
    "wikidata": "Q54902",
    "population": 190076,
@@ -1342,9 +1385,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.comunidad-de-madrid.alcorcon",
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.alcorcon",
    "level": 2,
-   "parentId": "es.comunidad-de-madrid",
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
    "name": "Alcorcón",
    "wikidata": "Q10372",
    "population": 175719,
@@ -1355,9 +1398,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.cantabria.santander",
+   "id": "es.cantabria.provincia-de-cantabria.santander",
    "level": 2,
-   "parentId": "es.cantabria",
+   "parentId": "es.cantabria.provincia-de-cantabria",
    "name": "Santander",
    "wikidata": "Q12233",
    "population": 175425,
@@ -1407,9 +1450,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.la-rioja.logrono",
+   "id": "es.la-rioja.la-rioja.logrono",
    "level": 2,
-   "parentId": "es.la-rioja",
+   "parentId": "es.la-rioja.la-rioja",
    "name": "Logroño",
    "wikidata": "Q14325",
    "population": 152150,
@@ -1433,9 +1476,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.comunidad-de-madrid.torrejon-de-ardoz",
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.torrejon-de-ardoz",
    "level": 2,
-   "parentId": "es.comunidad-de-madrid",
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
    "name": "Torrejón de Ardoz",
    "wikidata": "Q489839",
    "population": 146359,
@@ -1511,9 +1554,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.comunidad-de-madrid.parla",
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.parla",
    "level": 2,
-   "parentId": "es.comunidad-de-madrid",
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
    "name": "Parla",
    "wikidata": "Q824651",
    "population": 137471,
@@ -1576,9 +1619,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.comunidad-de-madrid.alcobendas",
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.alcobendas",
    "level": 2,
-   "parentId": "es.comunidad-de-madrid",
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
    "name": "Alcobendas",
    "wikidata": "Q487679",
    "population": 123342,
@@ -1680,9 +1723,9 @@
    "tier": "generic"
   },
   {
-   "id": "es.comunidad-de-madrid.rivas-vaciamadrid",
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.rivas-vaciamadrid",
    "level": 2,
-   "parentId": "es.comunidad-de-madrid",
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
    "name": "Rivas-Vaciamadrid",
    "wikidata": "Q644481",
    "population": 103148,
