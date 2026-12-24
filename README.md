@@ -61,6 +61,16 @@ archetype library. Suggestions land in the draft as `archetypeProposal`, never s
 into the gazetteer. Every Wikidata answer is cached in `research/<cc>/cache/`, so
 `--offline` re-runs without a network.
 
+**Review.** Wikidata hierarchies are volunteer-edited and come with units that are
+extra, missing or on the wrong level. Every run flags them in the report and in the
+draft (`review`): a unit whose type belongs to another level, a unit with no
+subdivisions when its siblings have them, a city attached above the last division.
+A city stuck in a division with a single subdivision is moved down automatically. Fixes
+live in `research/<cc>/corrections.json` — `remove`, `add`, `reparent`, `rename`, or
+`accept` to keep a flagged point as is — and are re-applied on every run, so a new
+research pass never loses them. Each entry needs a `why`; nodes added by hand carry no
+invented QID.
+
 **Any country shape.** The number of administrative levels comes from `country.levels` in
 the gazetteer: Brazil has region/state/sub-region above the city, Spain community/province,
 Portugal just district. City, district and venue always sit at the last three levels.

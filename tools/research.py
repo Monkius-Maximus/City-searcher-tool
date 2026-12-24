@@ -226,6 +226,7 @@ class Unit:
     population: int | None = None
     coord: list[float] | None = None
     types: Counter = field(default_factory=Counter)
+    note: str | None = None                  # por que este nó foi corrigido à mão
 
 
 def aggregate(rows: list[dict], key: str) -> dict[str, dict]:
@@ -283,28 +284,189 @@ def research_structure(src, cc: str, depth: int, min_pop: int, settlement: str,
 
     admin_depth = 1 + max((u.level for u in units.values()), default=-1)
     cities: dict[str, Unit] = {}
+    # Cidade que também aparece como divisão (uma cidade autônoma, ou um município
+    # que o Wikidata pôs no lugar de uma província) não vira cidade agora, mas fica
+    # guardada: se uma correção remover a divisão, ela volta como cidade.
+    shadowed: dict[str, Unit] = {}
     for q, e in aggregate(src.sparql(q_cities(country_qid, min_pop, settlement, langs)), "city").items():
-        if q in units:            # cidade que também é divisão (ex.: cidade autônoma)
-            continue
-        cities[q] = Unit(q, e["name"], admin_depth, None, None, e["pop"], e["coord"], e["types"])
+        u = Unit(q, e["name"], admin_depth, None, None, e["pop"], e["coord"], e["types"])
+        (shadowed if q in units else cities)[q] = u
 
     unattached = []
-    if cities and units:
+    if (cities or shadowed) and units:
         level_of = {q: u.level for q, u in units.items()}
         best: dict[str, str] = {}
-        for part in chunks(sorted(cities), 50):
+        for part in chunks(sorted(cities) + sorted(shadowed), 50):
             for r in src.sparql(q_ancestors(part, sorted(units))):
                 c, a = qid(val(r, "city")), qid(val(r, "anc"))
-                if c not in best or level_of[a] > level_of[best[c]]:
+                if c != a and (c not in best or level_of[a] > level_of[best[c]]):
                     best[c] = a
-        for q, c in cities.items():
+        for q, c in list(cities.items()) + list(shadowed.items()):
             c.parent = best.get(q)
-            if c.parent is None:
+            if c.parent is None and q in cities:
                 unattached.append(q)
 
     return {"country": {"qid": country_qid, "name": country_name, "code": cc.upper(), "lang": lang},
-            "admin_depth": admin_depth, "units": units, "cities": cities,
+            "admin_depth": admin_depth, "units": units, "cities": cities, "shadowed": shadowed,
             "unattached": unattached, "min_pop": min_pop}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# revisão: correções declaradas e detecção de anomalias
+#
+# O Wikidata é editado por voluntários, e a hierarquia administrativa de um
+# país pode vir com itens a mais, a menos ou no nível errado. Em vez de editar
+# o rascunho à mão (e perder tudo na próxima pesquisa), as correções vivem em
+# research/<país>/corrections.json e são reaplicadas a cada rodada. Cada uma
+# exige um "why": a revisão humana do playbook fica registrada e auditável.
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+class CorrectionError(ValueError):
+    pass
+
+
+def descendants(units: dict[str, Unit], root: str) -> list[str]:
+    out, stack = [], [root]
+    while stack:
+        cur = stack.pop()
+        kids = [q for q, u in units.items() if u.parent == cur]
+        out.extend(kids)
+        stack.extend(kids)
+    return out
+
+
+def apply_corrections(res: dict, corr: dict) -> list[dict]:
+    """Aplica remove / add / reparent / rename. Devolve o registro do que foi feito."""
+    units, cities, shadowed = res["units"], res["cities"], res.setdefault("shadowed", {})
+    log: list[dict] = []
+
+    def need_why(entry: dict, verb: str) -> str:
+        why = (entry.get("why") or "").strip()
+        if not why:
+            raise CorrectionError(f"{verb} de `{entry.get('id')}` sem `why`: toda correção precisa de motivo")
+        return why
+
+    def closest_surviving(q: str | None, removed: set[str], old_parent: dict[str, str | None]):
+        while q in removed:
+            q = old_parent.get(q)
+        return q
+
+    for e in corr.get("remove", []):
+        why, q = need_why(e, "remove"), e["id"]
+        if q not in units:
+            raise CorrectionError(f"remove: `{q}` não é uma divisão do rascunho")
+        gone = {q, *descendants(units, q)}
+        old_parent = {k: units[k].parent for k in gone}
+        name = units[q].name
+        for k in gone:
+            del units[k]
+        for c in cities.values():
+            if c.parent in gone:
+                c.parent = closest_surviving(c.parent, gone, old_parent)
+        if q in shadowed:                      # era uma cidade no lugar de uma divisão
+            c = shadowed.pop(q)
+            c.parent = closest_surviving(c.parent, gone, old_parent)
+            c.note = f"restaurada como cidade: {why}"
+            cities[q] = c
+            if c.parent is None:
+                res["unattached"].append(q)
+        log.append({"verb": "remove", "id": q, "name": name, "why": why,
+                    "detail": f"{len(gone) - 1} subdivisão(ões) junto" if len(gone) > 1 else ""})
+
+    for e in corr.get("add", []):
+        why = need_why(e, "add")
+        q = e.get("wikidata") or ("local:" + slug(e["name"]))
+        parent = e.get("parent")
+        if parent is not None and parent not in units:
+            raise CorrectionError(f"add `{e['name']}`: pai `{parent}` não existe")
+        level = (units[parent].level + 1) if parent else 0
+        if level >= res["admin_depth"]:
+            raise CorrectionError(f"add `{e['name']}`: nível {level} passa do último nível administrativo")
+        units[q] = Unit(q, e["name"], level, parent, e.get("iso"), e.get("population"),
+                        e.get("coord"), Counter(), note=why)
+        log.append({"verb": "add", "id": q, "name": e["name"], "why": why, "detail": ""})
+
+    for e in corr.get("reparent", []):
+        why, q, parent = need_why(e, "reparent"), e["id"], e["parent"]
+        if parent not in units:
+            raise CorrectionError(f"reparent `{q}`: pai `{parent}` não existe")
+        if q in units:
+            if units[parent].level != units[q].level - 1:
+                raise CorrectionError(f"reparent `{q}`: o pai precisa estar um nível acima")
+            node = units[q]
+        elif q in cities:
+            node = cities[q]
+            if q in res["unattached"]:
+                res["unattached"].remove(q)
+        else:
+            raise CorrectionError(f"reparent: `{q}` não está no rascunho")
+        node.parent, node.note = parent, why
+        log.append({"verb": "reparent", "id": q, "name": node.name, "why": why,
+                    "detail": f"agora em {units[parent].name}"})
+
+    for e in corr.get("rename", []):
+        why, q = need_why(e, "rename"), e["id"]
+        node = units.get(q) or cities.get(q)
+        if not node:
+            raise CorrectionError(f"rename: `{q}` não está no rascunho")
+        log.append({"verb": "rename", "id": q, "name": node.name, "why": why,
+                    "detail": f"agora {e['name']}"})
+        node.name = e["name"]
+    return log
+
+
+def descend_single_child(res: dict) -> list[dict]:
+    """Cidade ligada acima do último nível administrativo desce enquanto a
+    divisão tiver um único filho. Ex.: a Comunidad de Madrid tem uma só
+    província, então Madrid pertence à Provincia de Madrid."""
+    units, last = res["units"], res["admin_depth"] - 1
+    kids: dict[str | None, list[str]] = defaultdict(list)
+    for q, u in units.items():
+        kids[u.parent].append(q)
+    moves = []
+    for c in res["cities"].values():
+        start = c.parent
+        while c.parent in units and units[c.parent].level < last and len(kids[c.parent]) == 1:
+            c.parent = kids[c.parent][0]
+        if c.parent != start:
+            moves.append({"city": c.name, "from": units[start].name, "to": units[c.parent].name})
+    return moves
+
+
+def find_anomalies(res: dict, levels: list[str], accepted: dict[str, str]) -> list[dict]:
+    """Pontos que parecem errados na hierarquia. Não corrige nada: aponta."""
+    units, cities, last = res["units"], res["cities"], res["admin_depth"] - 1
+    label_level = {lab: i for i, lab in enumerate(levels)}
+    has_kids = {u.parent for u in units.values()}
+    by_level: dict[int, list[Unit]] = defaultdict(list)
+    for u in units.values():
+        by_level[u.level].append(u)
+
+    found = []
+    for u in sorted(units.values(), key=lambda u: (u.level, u.name)):
+        if u.note:                             # nó criado ou mexido por correção
+            continue
+        if u.types and levels[u.level] not in u.types:
+            other = sorted(label_level[t] for t in u.types if t in label_level and label_level[t] != u.level)
+            msg = (f"tipo '{', '.join(t for t, _ in u.types.most_common(2))}' não é '{levels[u.level]}'"
+                   + (f" — parece ser do nível {other[0]} ({levels[other[0]]})" if other else ""))
+            found.append({"id": u.qid, "name": u.name, "kind": "tipo", "message": msg})
+        if u.level < last and u.qid not in has_kids:
+            siblings = by_level[u.level]
+            if sum(1 for s in siblings if s.qid in has_kids) * 2 >= len(siblings):
+                found.append({"id": u.qid, "name": u.name, "kind": "sem-filhos",
+                              "message": f"nenhuma subdivisão no nível {u.level + 1} "
+                                         f"({levels[u.level + 1]}), ao contrário das vizinhas"})
+    for c in sorted(cities.values(), key=lambda c: c.name):
+        if c.parent in units and units[c.parent].level < last and not c.note:
+            found.append({"id": c.qid, "name": c.name, "kind": "pulou-nivel",
+                          "message": f"ligada direto a {units[c.parent].name} (nível "
+                                     f"{units[c.parent].level}), sem {levels[last]}"})
+    for f in found:
+        if f["id"] in accepted:
+            f["accepted"] = accepted[f["id"]]
+    return found
 
 
 def level_label(units: list[Unit], fallback: str) -> str:
@@ -315,15 +477,20 @@ def level_label(units: list[Unit], fallback: str) -> str:
     return c.most_common(1)[0][0] if c else fallback
 
 
-def to_gazetteer(res: dict, today: str) -> dict:
+def level_names_for(res: dict) -> list[str]:
+    by_level: dict[int, list[Unit]] = defaultdict(list)
+    for u in res["units"].values():
+        by_level[u.level].append(u)
+    levels = [level_label(by_level[i], f"nível {i}") for i in range(res["admin_depth"])]
+    levels.append(level_label(list(res["cities"].values()), "cidade"))
+    return levels
+
+
+def to_gazetteer(res: dict, today: str, anomalies: list[dict] | None = None) -> dict:
     """Rascunho no formato exato de gazetteer/<país>.json."""
     cc = res["country"]["code"].lower()
     units, cities, depth = res["units"], res["cities"], res["admin_depth"]
-    by_level: dict[int, list[Unit]] = defaultdict(list)
-    for u in units.values():
-        by_level[u.level].append(u)
-    levels = [level_label(by_level[i], f"nível {i}") for i in range(depth)]
-    levels.append(level_label(list(cities.values()), "cidade"))
+    levels = level_names_for(res)
 
     ids: dict[str, str] = {}
     taken: set[str] = set()
@@ -344,8 +511,9 @@ def to_gazetteer(res: dict, today: str) -> dict:
         # país sem divisões (--depth 0) as cidades são as próprias raízes
         if u.qid in cities and units and u.parent not in ids:
             continue
-        p = {"id": make_id(u), "level": u.level, "parentId": ids.get(u.parent),
-             "name": u.name, "wikidata": u.qid}
+        p = {"id": make_id(u), "level": u.level, "parentId": ids.get(u.parent), "name": u.name}
+        if not u.qid.startswith("local:"):
+            p["wikidata"] = u.qid
         if u.iso:
             p["iso"] = u.iso
         if u.population:
@@ -354,6 +522,11 @@ def to_gazetteer(res: dict, today: str) -> dict:
             p["coord"] = u.coord
         if u.qid in cities:
             p["tier"] = "generic"
+        if u.note:
+            p["note"] = u.note
+        review = [a["message"] for a in (anomalies or []) if a["id"] == u.qid and "accepted" not in a]
+        if review:
+            p["review"] = review
         places.append(p)
 
     return {
@@ -396,6 +569,32 @@ def write_report(res: dict, gaz: dict, interp: dict | None, src) -> str:
         for u in by_level[i]:
             c.update(u.types)
         L.append(f"- **nível {i}**: " + ", ".join(f"{t} ({n})" for t, n in c.most_common(5)))
+
+    rv = res.get("review") or {}
+    if rv.get("applied"):
+        L.append(f"\n## Correções aplicadas ({len(rv['applied'])})\n")
+        L.append("De `corrections.json`, reaplicadas a cada pesquisa:\n")
+        for a in rv["applied"]:
+            extra = f" — {a['detail']}" if a["detail"] else ""
+            L.append(f"- **{a['verb']}** {a['name']} (`{a['id']}`){extra}. {a['why']}")
+    if rv.get("moves"):
+        L.append(f"\n## Cidades movidas para a única subdivisão ({len(rv['moves'])})\n")
+        L.append("Estavam ligadas a uma divisão que tem uma só subdivisão; foram para ela.\n")
+        L.extend(f"- {m['city']}: {m['from']} → {m['to']}" for m in rv["moves"])
+    anomalies = rv.get("anomalies") or []
+    open_ = [a for a in anomalies if "accepted" not in a]
+    L.append(f"\n## Pontos para revisar ({len(open_)})\n")
+    if open_:
+        L.append("Detectados automaticamente. Para cada um: corrija em `corrections.json` "
+                 "(`remove`, `add`, `reparent`, `rename`) ou aceite como está (`accept`), "
+                 "sempre com `why`.\n")
+        L.extend(f"- **{a['name']}** (`{a['id']}`, {a['kind']}): {a['message']}" for a in open_)
+    else:
+        L.append("_nenhum ponto em aberto_")
+    accepted = [a for a in anomalies if "accepted" in a]
+    if accepted:
+        L.append(f"\n### Aceitos como estão ({len(accepted)})\n")
+        L.extend(f"- {a['name']} ({a['kind']}): {a['accepted']}" for a in accepted)
 
     top = sorted(cities.values(), key=lambda c: -(c.population or 0))[:15]
     if top:
@@ -624,7 +823,22 @@ def main(argv: list[str] | None = None, source=None) -> int:
     except SourceError as e:
         print(f"✗ {e}", file=sys.stderr)
         return 1
-    gaz = to_gazetteer(res, date.today().isoformat())
+    corr_file = out / "corrections.json"
+    corr = json.loads(corr_file.read_text(encoding="utf-8")) if corr_file.exists() else {}
+    try:
+        applied = apply_corrections(res, corr)
+        accepted = {}
+        for a in corr.get("accept", []):
+            if not (a.get("why") or "").strip():
+                raise CorrectionError(f"accept de `{a.get('id')}` sem `why`")
+            accepted[a["id"]] = a["why"]
+    except CorrectionError as e:
+        print(f"✗ {corr_file.relative_to(ROOT)}: {e}", file=sys.stderr)
+        return 1
+    moves = descend_single_child(res)
+    anomalies = find_anomalies(res, level_names_for(res), accepted)
+    res["review"] = {"applied": applied, "moves": moves, "anomalies": anomalies}
+    gaz = to_gazetteer(res, date.today().isoformat(), anomalies)
 
     interp = None
     if args.interpret:
@@ -643,6 +857,9 @@ def main(argv: list[str] | None = None, source=None) -> int:
     print(f"✓ {gaz['country']['name']}: {n_units} divisões em {res['admin_depth']} nível(is), "
           f"{n_cities} cidades  → {draft_file.relative_to(ROOT)}")
     print(f"  níveis: {' › '.join(gaz['country']['levels'])}")
+    open_ = sum(1 for a in anomalies if "accepted" not in a)
+    print(f"  revisão: {len(applied)} correção(ões) aplicada(s), {len(moves)} cidade(s) movida(s), "
+          f"{open_} ponto(s) em aberto")
     if interp:
         c = Counter(s["decision"] for s in interp["suggestions"])
         print(f"  arquétipos sugeridos: {c.get('reuse', 0)} reutilizados, "

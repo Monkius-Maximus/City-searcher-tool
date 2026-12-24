@@ -1,34 +1,176 @@
 {
- "_about": "País FICTÍCIO para testes. Nenhum dado aqui descreve um lugar real. As linhas imitam o formato de resposta SPARQL do Wikidata (application/sparql-results+json).",
+ "_about": "País FICTÍCIO para testes. Nenhum dado aqui descreve um lugar real. As linhas imitam o formato de resposta SPARQL do Wikidata (application/sparql-results+json). Inclui de propósito os erros de hierarquia que dados reais trazem: território estranho no nível 0, região sem subdivisões, município no lugar de província, cidade presa numa região de província única.",
  "country": [
-  {"country": "Q900", "countryLabel": "Testlândia", "langcode": "pt"}
+  {
+   "country": "Q900",
+   "countryLabel": "Testlândia",
+   "langcode": "pt"
+  }
  ],
  "children": {
   "Q900": [
-   {"child": "Q901", "childLabel": "Região Norte", "iso": "ZZ-N", "pop": "1200000", "coord": "Point(-40.5 -10.25)", "typeLabel": "região administrativa"},
-   {"child": "Q901", "childLabel": "Região Norte", "iso": "ZZ-N", "pop": "1250000", "coord": "Point(-40.5 -10.25)", "typeLabel": "região administrativa"},
-   {"child": "Q902", "childLabel": "Região Sul", "iso": "ZZ-S", "pop": "2000000", "typeLabel": "região administrativa"}
+   {
+    "child": "Q901",
+    "childLabel": "Região Norte",
+    "iso": "ZZ-N",
+    "pop": "1200000",
+    "coord": "Point(-40.5 -10.25)",
+    "typeLabel": "região administrativa"
+   },
+   {
+    "child": "Q901",
+    "childLabel": "Região Norte",
+    "iso": "ZZ-N",
+    "pop": "1250000",
+    "coord": "Point(-40.5 -10.25)",
+    "typeLabel": "região administrativa"
+   },
+   {
+    "child": "Q902",
+    "childLabel": "Região Sul",
+    "iso": "ZZ-S",
+    "pop": "2000000",
+    "typeLabel": "região administrativa"
+   },
+   {
+    "child": "Q903",
+    "childLabel": "Região Leste",
+    "pop": "400000",
+    "typeLabel": "região administrativa"
+   },
+   {
+    "child": "Q904",
+    "childLabel": "Zona Especial",
+    "typeLabel": "território especial"
+   },
+   {
+    "child": "Q905",
+    "childLabel": "Região Ilha",
+    "pop": "300000",
+    "typeLabel": "região administrativa"
+   }
   ],
   "Q901": [
-   {"child": "Q911", "childLabel": "Província do Rio", "iso": "ZZ-N-R", "pop": "600000", "typeLabel": "província"},
-   {"child": "Q912", "childLabel": "Província da Serra", "pop": "300000", "typeLabel": "província"}
+   {
+    "child": "Q911",
+    "childLabel": "Província do Rio",
+    "iso": "ZZ-N-R",
+    "pop": "600000",
+    "typeLabel": "província"
+   },
+   {
+    "child": "Q912",
+    "childLabel": "Província da Serra",
+    "pop": "300000",
+    "typeLabel": "província"
+   },
+   {
+    "child": "Q937",
+    "childLabel": "Vila Nova",
+    "pop": "180000",
+    "typeLabel": "cidade"
+   }
   ],
   "Q902": [
-   {"child": "Q921", "childLabel": "Província do Porto", "pop": "1500000", "typeLabel": "província"}
+   {
+    "child": "Q921",
+    "childLabel": "Província do Porto",
+    "pop": "1500000",
+    "typeLabel": "província"
+   }
+  ],
+  "Q903": [
+   {
+    "child": "Q941",
+    "childLabel": "Província do Leste",
+    "pop": "400000",
+    "typeLabel": "província"
+   }
   ]
  },
  "cities": [
-  {"city": "Q931", "cityLabel": "Porto Grande", "pop": "900000", "coord": "Point(-38.1 -12.9)", "typeLabel": "cidade"},
-  {"city": "Q932", "cityLabel": "Vila Rio", "pop": "150000", "typeLabel": "cidade"},
-  {"city": "Q934", "cityLabel": "São José", "pop": "130000", "typeLabel": "cidade"},
-  {"city": "Q935", "cityLabel": "São José", "pop": "110000", "typeLabel": "cidade"},
-  {"city": "Q933", "cityLabel": "Cidade Perdida", "pop": "120000", "typeLabel": "cidade"},
-  {"city": "Q902", "cityLabel": "Região Sul", "pop": "2000000", "typeLabel": "cidade"}
+  {
+   "city": "Q931",
+   "cityLabel": "Porto Grande",
+   "pop": "900000",
+   "coord": "Point(-38.1 -12.9)",
+   "typeLabel": "cidade"
+  },
+  {
+   "city": "Q932",
+   "cityLabel": "Vila Rio",
+   "pop": "150000",
+   "typeLabel": "cidade"
+  },
+  {
+   "city": "Q934",
+   "cityLabel": "São José",
+   "pop": "130000",
+   "typeLabel": "cidade"
+  },
+  {
+   "city": "Q935",
+   "cityLabel": "São José",
+   "pop": "110000",
+   "typeLabel": "cidade"
+  },
+  {
+   "city": "Q933",
+   "cityLabel": "Cidade Perdida",
+   "pop": "120000",
+   "typeLabel": "cidade"
+  },
+  {
+   "city": "Q902",
+   "cityLabel": "Região Sul",
+   "pop": "2000000",
+   "typeLabel": "cidade"
+  },
+  {
+   "city": "Q936",
+   "cityLabel": "Leste",
+   "pop": "200000",
+   "typeLabel": "cidade"
+  },
+  {
+   "city": "Q937",
+   "cityLabel": "Vila Nova",
+   "pop": "180000",
+   "typeLabel": "cidade"
+  },
+  {
+   "city": "Q938",
+   "cityLabel": "Porto Ilha",
+   "pop": "140000",
+   "typeLabel": "cidade"
+  }
  ],
  "ancestors": {
-  "Q931": ["Q921", "Q902"],
-  "Q932": ["Q911", "Q901"],
-  "Q934": ["Q912", "Q901"],
-  "Q935": ["Q912", "Q901"]
+  "Q931": [
+   "Q921",
+   "Q902"
+  ],
+  "Q932": [
+   "Q911",
+   "Q901"
+  ],
+  "Q934": [
+   "Q912",
+   "Q901"
+  ],
+  "Q935": [
+   "Q912",
+   "Q901"
+  ],
+  "Q936": [
+   "Q903"
+  ],
+  "Q937": [
+   "Q911",
+   "Q901"
+  ],
+  "Q938": [
+   "Q905"
+  ]
  }
 }

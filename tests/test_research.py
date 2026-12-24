@@ -134,6 +134,25 @@ class TestEndToEnd(unittest.TestCase):
         self.assertIn("wdt:P279* wd:Q15284 .", cities_query)
         self.assertTrue((self.tmp / "research/zz/gazetteer.draft.json").exists())
         self.assertTrue((self.tmp / "research/zz/report.md").exists())
+        report = (self.tmp / "research/zz/report.md").read_text(encoding="utf-8")
+        self.assertIn("## Pontos para revisar (", report)
+        self.assertNotIn("Pontos para revisar (0)", report)
+
+        (self.tmp / "research/zz/corrections.json").write_text(json.dumps({
+            "remove": [{"id": "Q904", "why": "não é região"}, {"id": "Q937", "why": "é município"}],
+            "add": [{"name": "Província da Ilha", "parent": "Q905", "why": "província única"}],
+            "accept": [{"id": "Q933", "why": "fora do escopo"}],
+        }), encoding="utf-8")
+        self.assertEqual(research.main(["zz"], source=FakeWikidata()), 0)
+        report = (self.tmp / "research/zz/report.md").read_text(encoding="utf-8")
+        self.assertIn("## Correções aplicadas (3)", report)
+        self.assertIn("## Pontos para revisar (0)", report)
+
+        (self.tmp / "research/zz/corrections.json").write_text(
+            json.dumps({"remove": [{"id": "Q904"}]}), encoding="utf-8")
+        self.assertEqual(research.main(["zz"], source=FakeWikidata()), 1)   # sem why: recusa
+        (self.tmp / "research/zz/corrections.json").unlink()
+        self.assertEqual(research.main(["zz"], source=FakeWikidata()), 0)
         self.assertEqual(research.main(["zz", "--promote"]), 0)
         self.assertNotIn("RASCUNHO", (self.tmp / "gazetteer/zz.json").read_text(encoding="utf-8"))
         # não sobrescreve pesquisa revisada
@@ -161,6 +180,81 @@ class TestEndToEnd(unittest.TestCase):
                              capture_output=True, text=True)
         self.assertEqual(run.returncode, 2)
         self.assertIn("tools/research.py xy", run.stderr)
+
+
+class TestReview(unittest.TestCase):
+    """Detecção de anomalias e correções declaradas (research/<país>/corrections.json)."""
+
+    LEVELS = ["região administrativa", "província", "cidade"]
+
+    def fresh(self):
+        return research.research_structure(FakeWikidata(), "zz", 2, 100_000, "Q15284", None)
+
+    def review(self, res, corr=None):
+        applied = research.apply_corrections(res, corr or {})
+        moves = research.descend_single_child(res)
+        accepted = {a["id"]: a["why"] for a in (corr or {}).get("accept", [])}
+        anomalies = research.find_anomalies(res, research.level_names_for(res), accepted)
+        return applied, moves, anomalies
+
+    def test_detects_what_real_data_gets_wrong(self):
+        _, moves, anomalies = self.review(self.fresh())
+        found = {(a["name"], a["kind"]) for a in anomalies}
+        self.assertIn(("Zona Especial", "tipo"), found)
+        self.assertIn(("Zona Especial", "sem-filhos"), found)
+        self.assertIn(("Região Ilha", "sem-filhos"), found)
+        self.assertIn(("Porto Ilha", "pulou-nivel"), found)
+        vila = next(a for a in anomalies if a["name"] == "Vila Nova")
+        self.assertIn("parece ser do nível 2 (cidade)", vila["message"])
+        # região com uma só província: a cidade desce sozinha, sem virar anomalia
+        self.assertIn({"city": "Leste", "from": "Região Leste", "to": "Província do Leste"}, moves)
+        self.assertNotIn("Leste", {a["name"] for a in anomalies})
+
+    def test_corrections_close_every_point(self):
+        res = self.fresh()
+        corr = {
+            "remove": [{"id": "Q904", "why": "não é região administrativa"},
+                       {"id": "Q937", "why": "é município, não província"}],
+            "add": [{"name": "Província da Ilha", "parent": "Q905", "why": "região de província única"}],
+            "reparent": [{"id": "Q933", "parent": "Q912", "why": "fica na Serra"}],
+            "rename": [{"id": "Q931", "name": "Porto Grande do Sul", "why": "nome oficial"}],
+        }
+        applied, moves, anomalies = self.review(res, corr)
+        self.assertEqual([a["verb"] for a in applied], ["remove", "remove", "add", "reparent", "rename"])
+        self.assertEqual([a for a in anomalies if "accepted" not in a], [])
+        # o município removido como província volta como cidade, na província certa
+        self.assertEqual(res["cities"]["Q937"].parent, "Q911")
+        self.assertIn("Q937", {q for q in res["cities"]})
+        # a cidade presa na Ilha desce para a província criada
+        self.assertIn({"city": "Porto Ilha", "from": "Região Ilha", "to": "Província da Ilha"}, moves)
+        self.assertEqual(res["unattached"], [])
+
+        gaz = research.to_gazetteer(res, "2026-01-01", anomalies)
+        by = {p["name"]: p for p in gaz["places"]}
+        self.assertNotIn("Zona Especial", by)
+        self.assertEqual(by["Vila Nova"]["level"], 2)
+        self.assertIn("restaurada como cidade", by["Vila Nova"]["note"])
+        self.assertNotIn("wikidata", by["Província da Ilha"])          # nó local, sem QID inventado
+        self.assertEqual(by["Porto Ilha"]["parentId"], by["Província da Ilha"]["id"])
+        self.assertTrue(all("review" not in p for p in gaz["places"]))
+
+    def test_accept_keeps_a_point_without_changing_data(self):
+        res = self.fresh()
+        _, _, anomalies = self.review(res, {"accept": [{"id": "Q905", "why": "ilha sem províncias"}]})
+        ilha = next(a for a in anomalies if a["id"] == "Q905")
+        self.assertEqual(ilha["accepted"], "ilha sem províncias")
+        gaz = research.to_gazetteer(res, "2026-01-01", anomalies)
+        by = {p["name"]: p for p in gaz["places"]}
+        self.assertNotIn("review", by["Região Ilha"])
+        self.assertIn("review", by["Zona Especial"])
+
+    def test_every_correction_needs_a_reason_and_a_real_target(self):
+        with self.assertRaises(research.CorrectionError):
+            research.apply_corrections(self.fresh(), {"remove": [{"id": "Q904"}]})
+        with self.assertRaises(research.CorrectionError):
+            research.apply_corrections(self.fresh(), {"add": [{"name": "X", "parent": "Q999", "why": "x"}]})
+        with self.assertRaises(research.CorrectionError):
+            research.apply_corrections(self.fresh(), {"reparent": [{"id": "Q941", "parent": "Q911", "why": "x"}]})
 
 
 class _Stub(http.server.BaseHTTPRequestHandler):
@@ -260,7 +354,7 @@ class TestInterpret(unittest.TestCase):
         self.assertEqual(sent["output_config"]["format"]["type"], "json_schema")
         self.assertIn("server-side-fallback-2026-07-01", h.seen[0]["headers"].get("anthropic-beta", ""))
         payload = json.loads(sent["messages"][0]["content"])
-        self.assertEqual(len(payload["places"]), 3)              # as 3 províncias
+        self.assertEqual(len(payload["places"]), 5)              # tudo que está no nível 1
         self.assertIn("chapada-serrana", {a["id"] for a in payload["archetype_library"]})
 
         by_unit = {s["unitId"]: s for s in interp["suggestions"]}
