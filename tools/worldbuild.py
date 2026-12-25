@@ -1023,6 +1023,9 @@ def build_country(cc: str, out: Path, check: bool) -> tuple[int, str]:
                     '<script src="app.js"></script>',
                     "<script>" + appjs.read_text(encoding="utf-8") + "</script>",
                 )
+            # o nome do país no título distingue as abas de países diferentes
+            html = html.replace("<title>City Searcher — editor de mundo</title>",
+                                f"<title>City Searcher — {country['name']}</title>", 1)
             (out / dst).write_text(html, encoding="utf-8")
     return len(rep.errors), summary
 
