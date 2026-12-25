@@ -1,0 +1,1783 @@
+{
+ "country": {
+  "code": "ES",
+  "name": "España",
+  "levels": [
+   "comunidad autónoma",
+   "provincia de España",
+   "municipio de España"
+  ],
+  "wikidata": "Q29"
+ },
+ "source": "Wikidata, consultado em 2026-12-24 por tools/research.py",
+ "places": [
+  {
+   "id": "es.andalucia",
+   "level": 0,
+   "parentId": null,
+   "name": "Andalucía",
+   "wikidata": "Q5783",
+   "iso": "ES-AN",
+   "population": 8619616,
+   "coord": [
+    37.405,
+    -5.9875
+   ]
+  },
+  {
+   "id": "es.aragon",
+   "level": 0,
+   "parentId": null,
+   "name": "Aragón",
+   "wikidata": "Q4040",
+   "iso": "ES-AR",
+   "population": 1347834,
+   "coord": [
+    41.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "es.asturias",
+   "level": 0,
+   "parentId": null,
+   "name": "Asturias",
+   "wikidata": "Q3934",
+   "iso": "ES-AS",
+   "population": 1008028,
+   "coord": [
+    43.36139,
+    -5.84778
+   ]
+  },
+  {
+   "id": "es.canarias",
+   "level": 0,
+   "parentId": null,
+   "name": "Canarias",
+   "wikidata": "Q5813",
+   "iso": "ES-CN",
+   "population": 2228862,
+   "coord": [
+    28.0,
+    -15.75
+   ]
+  },
+  {
+   "id": "es.cantabria",
+   "level": 0,
+   "parentId": null,
+   "name": "Cantabria",
+   "wikidata": "Q3946",
+   "iso": "ES-CB",
+   "population": 591563,
+   "coord": [
+    43.33333,
+    -4.0
+   ]
+  },
+  {
+   "id": "es.castilla-y-leon",
+   "level": 0,
+   "parentId": null,
+   "name": "Castilla y León",
+   "wikidata": "Q5739",
+   "iso": "ES-CL",
+   "population": 2388350,
+   "coord": [
+    41.75444,
+    -4.78194
+   ]
+  },
+  {
+   "id": "es.castilla-la-mancha",
+   "level": 0,
+   "parentId": null,
+   "name": "Castilla-La Mancha",
+   "wikidata": "Q5748",
+   "iso": "ES-CM",
+   "population": 2098853,
+   "coord": [
+    39.50001,
+    -3.00003
+   ]
+  },
+  {
+   "id": "es.cataluna",
+   "level": 0,
+   "parentId": null,
+   "name": "Cataluña",
+   "wikidata": "Q5705",
+   "iso": "ES-CT",
+   "population": 8034743,
+   "coord": [
+    41.85,
+    1.56667
+   ]
+  },
+  {
+   "id": "es.ceuta",
+   "level": 0,
+   "parentId": null,
+   "name": "Ceuta",
+   "wikidata": "Q5823",
+   "iso": "ES-CE",
+   "population": 83595,
+   "coord": [
+    35.88667,
+    -5.3
+   ]
+  },
+  {
+   "id": "es.comunidad-valenciana",
+   "level": 0,
+   "parentId": null,
+   "name": "Comunidad Valenciana",
+   "wikidata": "Q5720",
+   "iso": "ES-VC",
+   "population": 5316541,
+   "coord": [
+    39.5,
+    -0.75
+   ]
+  },
+  {
+   "id": "es.comunidad-de-madrid",
+   "level": 0,
+   "parentId": null,
+   "name": "Comunidad de Madrid",
+   "wikidata": "Q5756",
+   "iso": "ES-MD",
+   "population": 7001715,
+   "coord": [
+    40.42526,
+    -3.69063
+   ]
+  },
+  {
+   "id": "es.extremadura",
+   "level": 0,
+   "parentId": null,
+   "name": "Extremadura",
+   "wikidata": "Q5777",
+   "iso": "ES-EX",
+   "population": 1052790,
+   "coord": [
+    39.2,
+    -6.15
+   ]
+  },
+  {
+   "id": "es.galicia",
+   "level": 0,
+   "parentId": null,
+   "name": "Galicia",
+   "wikidata": "Q3908",
+   "iso": "ES-GA",
+   "population": 2703353,
+   "coord": [
+    42.8,
+    -7.9
+   ]
+  },
+  {
+   "id": "es.islas-baleares",
+   "level": 0,
+   "parentId": null,
+   "name": "Islas Baleares",
+   "wikidata": "Q107356467",
+   "iso": "ES-IB",
+   "population": 1176659,
+   "coord": [
+    39.5,
+    3.0
+   ]
+  },
+  {
+   "id": "es.la-rioja",
+   "level": 0,
+   "parentId": null,
+   "name": "La Rioja",
+   "wikidata": "Q5727",
+   "iso": "ES-RI",
+   "population": 324399,
+   "coord": [
+    42.25,
+    -2.5
+   ]
+  },
+  {
+   "id": "es.melilla",
+   "level": 0,
+   "parentId": null,
+   "name": "Melilla",
+   "wikidata": "Q5831",
+   "iso": "ES-ML",
+   "population": 86780,
+   "coord": [
+    35.2825,
+    -2.9475
+   ]
+  },
+  {
+   "id": "es.navarra",
+   "level": 0,
+   "parentId": null,
+   "name": "Navarra",
+   "wikidata": "Q4018",
+   "iso": "ES-NC",
+   "population": 678338,
+   "coord": [
+    42.81667,
+    -1.65
+   ]
+  },
+  {
+   "id": "es.pais-vasco",
+   "level": 0,
+   "parentId": null,
+   "name": "País Vasco",
+   "wikidata": "Q3995",
+   "iso": "ES-PV",
+   "population": 2230452,
+   "coord": [
+    43.0,
+    -2.75
+   ]
+  },
+  {
+   "id": "es.region-de-murcia",
+   "level": 0,
+   "parentId": null,
+   "name": "Región de Murcia",
+   "wikidata": "Q5772",
+   "iso": "ES-MC",
+   "population": 1586989,
+   "coord": [
+    38.0,
+    -1.83333
+   ]
+  },
+  {
+   "id": "es.pais-vasco.guipuzcoa",
+   "level": 1,
+   "parentId": "es.pais-vasco",
+   "name": "Guipúzcoa",
+   "wikidata": "Q95010",
+   "iso": "ES-SS",
+   "population": 731182,
+   "coord": [
+    43.16667,
+    -2.16667
+   ]
+  },
+  {
+   "id": "es.la-rioja.la-rioja",
+   "level": 1,
+   "parentId": "es.la-rioja",
+   "name": "La Rioja",
+   "wikidata": "Q31844097",
+   "note": "La Rioja é comunidade uniprovincial e o Wikidata tem a província como item próprio (Q31844097, 'provincia de España'), mas sem código ISO, população nem coordenada."
+  },
+  {
+   "id": "es.canarias.las-palmas",
+   "level": 1,
+   "parentId": "es.canarias",
+   "name": "Las Palmas",
+   "wikidata": "Q95080",
+   "iso": "ES-GC",
+   "population": 1154453,
+   "coord": [
+    28.33333,
+    -14.33333
+   ]
+  },
+  {
+   "id": "es.comunidad-de-madrid.provincia-de-madrid",
+   "level": 1,
+   "parentId": "es.comunidad-de-madrid",
+   "name": "Provincia de Madrid",
+   "wikidata": "Q24004405",
+   "iso": "ES-M",
+   "coord": [
+    40.39875,
+    -3.72433
+   ]
+  },
+  {
+   "id": "es.pais-vasco.vizcaya",
+   "level": 1,
+   "parentId": "es.pais-vasco",
+   "name": "Vizcaya",
+   "wikidata": "Q93366",
+   "iso": "ES-BI",
+   "population": 1160133,
+   "coord": [
+    43.26194,
+    -2.93222
+   ]
+  },
+  {
+   "id": "es.castilla-la-mancha.provincia-de-albacete",
+   "level": 1,
+   "parentId": "es.castilla-la-mancha",
+   "name": "provincia de Albacete",
+   "wikidata": "Q54889",
+   "iso": "ES-AB",
+   "population": 388599,
+   "coord": [
+    38.83333,
+    -2.0
+   ]
+  },
+  {
+   "id": "es.comunidad-valenciana.provincia-de-alicante",
+   "level": 1,
+   "parentId": "es.comunidad-valenciana",
+   "name": "provincia de Alicante",
+   "wikidata": "Q54936",
+   "iso": "ES-A",
+   "population": 1991259,
+   "coord": [
+    38.5,
+    -0.5
+   ]
+  },
+  {
+   "id": "es.andalucia.provincia-de-almeria",
+   "level": 1,
+   "parentId": "es.andalucia",
+   "name": "provincia de Almería",
+   "wikidata": "Q81802",
+   "iso": "ES-AL",
+   "population": 763030,
+   "coord": [
+    37.01861,
+    -2.44472
+   ]
+  },
+  {
+   "id": "es.asturias.provincia-de-asturias",
+   "level": 1,
+   "parentId": "es.asturias",
+   "name": "provincia de Asturias",
+   "wikidata": "Q24004403",
+   "iso": "ES-O",
+   "population": 1011792,
+   "coord": [
+    43.36662,
+    -5.86112
+   ]
+  },
+  {
+   "id": "es.extremadura.provincia-de-badajoz",
+   "level": 1,
+   "parentId": "es.extremadura",
+   "name": "provincia de Badajoz",
+   "wikidata": "Q81803",
+   "iso": "ES-BA",
+   "population": 664970,
+   "coord": [
+    38.667,
+    -6.167
+   ]
+  },
+  {
+   "id": "es.islas-baleares.provincia-de-baleares",
+   "level": 1,
+   "parentId": "es.islas-baleares",
+   "name": "provincia de Baleares",
+   "wikidata": "Q107356469",
+   "iso": "ES-PM",
+   "population": 1149460,
+   "coord": [
+    39.60992,
+    3.02948
+   ],
+   "note": "Baleares é comunidade uniprovincial e a província é o item Q107356469 (ES-PM), embora o Wikidata o marque só como 'provincia histórica' dissolvida em 1982."
+  },
+  {
+   "id": "es.cataluna.provincia-de-barcelona",
+   "level": 1,
+   "parentId": "es.cataluna",
+   "name": "provincia de Barcelona",
+   "wikidata": "Q81949",
+   "iso": "ES-B",
+   "population": 5899063,
+   "coord": [
+    41.45,
+    2.08333
+   ]
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-burgos",
+   "level": 1,
+   "parentId": "es.castilla-y-leon",
+   "name": "provincia de Burgos",
+   "wikidata": "Q55271",
+   "iso": "ES-BU",
+   "population": 358948,
+   "coord": [
+    42.38333,
+    -3.66667
+   ]
+  },
+  {
+   "id": "es.cantabria.provincia-de-cantabria",
+   "level": 1,
+   "parentId": "es.cantabria",
+   "name": "provincia de Cantabria",
+   "wikidata": "Q31920747",
+   "iso": "ES-S",
+   "coord": [
+    43.16667,
+    -4.0
+   ],
+   "note": "Cantabria é comunidade uniprovincial e o Wikidata tem a província como item próprio (Q31920747, 'provincia de España', ES-S), sem população declarada."
+  },
+  {
+   "id": "es.comunidad-valenciana.provincia-de-castellon",
+   "level": 1,
+   "parentId": "es.comunidad-valenciana",
+   "name": "provincia de Castellón",
+   "wikidata": "Q54942",
+   "iso": "ES-CS",
+   "population": 615849,
+   "coord": [
+    40.16667,
+    -0.16667
+   ]
+  },
+  {
+   "id": "es.castilla-la-mancha.provincia-de-ciudad-real",
+   "level": 1,
+   "parentId": "es.castilla-la-mancha",
+   "name": "provincia de Ciudad Real",
+   "wikidata": "Q54932",
+   "iso": "ES-CR",
+   "population": 492640,
+   "coord": [
+    39.0,
+    -4.0
+   ]
+  },
+  {
+   "id": "es.castilla-la-mancha.provincia-de-cuenca",
+   "level": 1,
+   "parentId": "es.castilla-la-mancha",
+   "name": "provincia de Cuenca",
+   "wikidata": "Q54888",
+   "iso": "ES-CU",
+   "population": 197606,
+   "coord": [
+    40.0,
+    -2.0
+   ]
+  },
+  {
+   "id": "es.extremadura.provincia-de-caceres",
+   "level": 1,
+   "parentId": "es.extremadura",
+   "name": "provincia de Cáceres",
+   "wikidata": "Q81977",
+   "iso": "ES-CC",
+   "population": 387820,
+   "coord": [
+    39.667,
+    -6.0
+   ]
+  },
+  {
+   "id": "es.andalucia.provincia-de-cadiz",
+   "level": 1,
+   "parentId": "es.andalucia",
+   "name": "provincia de Cádiz",
+   "wikidata": "Q81978",
+   "iso": "ES-CA",
+   "population": 1254291,
+   "coord": [
+    36.5,
+    -5.75
+   ]
+  },
+  {
+   "id": "es.andalucia.provincia-de-cordoba",
+   "level": 1,
+   "parentId": "es.andalucia",
+   "name": "provincia de Córdoba",
+   "wikidata": "Q81972",
+   "iso": "ES-CO",
+   "population": 772152,
+   "coord": [
+    38.0,
+    -4.83333
+   ]
+  },
+  {
+   "id": "es.cataluna.provincia-de-gerona",
+   "level": 1,
+   "parentId": "es.cataluna",
+   "name": "provincia de Gerona",
+   "wikidata": "Q7194",
+   "iso": "ES-GI",
+   "population": 822952,
+   "coord": [
+    42.16667,
+    2.66667
+   ]
+  },
+  {
+   "id": "es.andalucia.provincia-de-granada",
+   "level": 1,
+   "parentId": "es.andalucia",
+   "name": "provincia de Granada",
+   "wikidata": "Q82142",
+   "iso": "ES-GR",
+   "population": 937135,
+   "coord": [
+    37.25,
+    -3.25
+   ]
+  },
+  {
+   "id": "es.castilla-la-mancha.provincia-de-guadalajara",
+   "level": 1,
+   "parentId": "es.castilla-la-mancha",
+   "name": "provincia de Guadalajara",
+   "wikidata": "Q54925",
+   "iso": "ES-GU",
+   "population": 279860,
+   "coord": [
+    40.83333,
+    -2.5
+   ]
+  },
+  {
+   "id": "es.andalucia.provincia-de-huelva",
+   "level": 1,
+   "parentId": "es.andalucia",
+   "name": "provincia de Huelva",
+   "wikidata": "Q95015",
+   "iso": "ES-H",
+   "population": 533448,
+   "coord": [
+    37.66667,
+    -7.0
+   ]
+  },
+  {
+   "id": "es.aragon.provincia-de-huesca",
+   "level": 1,
+   "parentId": "es.aragon",
+   "name": "provincia de Huesca",
+   "wikidata": "Q55182",
+   "iso": "ES-HU",
+   "population": 228634,
+   "coord": [
+    42.16667,
+    -0.16667
+   ]
+  },
+  {
+   "id": "es.andalucia.provincia-de-jaen",
+   "level": 1,
+   "parentId": "es.andalucia",
+   "name": "provincia de Jaén",
+   "wikidata": "Q95025",
+   "iso": "ES-J",
+   "population": 618678,
+   "coord": [
+    38.0,
+    -3.5
+   ]
+  },
+  {
+   "id": "es.galicia.provincia-de-la-coruna",
+   "level": 1,
+   "parentId": "es.galicia",
+   "name": "provincia de La Coruña",
+   "wikidata": "Q82119",
+   "iso": "ES-C",
+   "population": 1128320,
+   "coord": [
+    43.37,
+    -8.4
+   ]
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-leon",
+   "level": 1,
+   "parentId": "es.castilla-y-leon",
+   "name": "provincia de León",
+   "wikidata": "Q71140",
+   "iso": "ES-LE",
+   "population": 446445,
+   "coord": [
+    42.62005,
+    -5.84066
+   ]
+  },
+  {
+   "id": "es.galicia.provincia-de-lugo",
+   "level": 1,
+   "parentId": "es.galicia",
+   "name": "provincia de Lugo",
+   "wikidata": "Q95027",
+   "iso": "ES-LU",
+   "population": 324842,
+   "coord": [
+    43.0,
+    -7.5
+   ]
+  },
+  {
+   "id": "es.cataluna.provincia-de-lerida",
+   "level": 1,
+   "parentId": "es.cataluna",
+   "name": "provincia de Lérida",
+   "wikidata": "Q13904",
+   "iso": "ES-L",
+   "population": 451197,
+   "coord": [
+    42.0,
+    1.16667
+   ]
+  },
+  {
+   "id": "es.region-de-murcia.provincia-de-murcia",
+   "level": 1,
+   "parentId": "es.region-de-murcia",
+   "name": "provincia de Murcia",
+   "wikidata": "Q24271891",
+   "iso": "ES-MU",
+   "coord": [
+    37.99238,
+    -1.13054
+   ]
+  },
+  {
+   "id": "es.andalucia.provincia-de-malaga",
+   "level": 1,
+   "parentId": "es.andalucia",
+   "name": "provincia de Málaga",
+   "wikidata": "Q95028",
+   "iso": "ES-MA",
+   "population": 1773136,
+   "coord": [
+    36.71667,
+    -4.41667
+   ]
+  },
+  {
+   "id": "es.navarra.provincia-de-navarra",
+   "level": 1,
+   "parentId": "es.navarra",
+   "name": "provincia de Navarra",
+   "wikidata": "Q24004404",
+   "iso": "ES-NA",
+   "coord": [
+    42.8233,
+    -1.65138
+   ],
+   "note": "Navarra é comunidade uniprovincial e o Wikidata tem a província como item próprio (Q24004404, 'provincia de España', ES-NA), sem população declarada."
+  },
+  {
+   "id": "es.galicia.provincia-de-orense",
+   "level": 1,
+   "parentId": "es.galicia",
+   "name": "provincia de Orense",
+   "wikidata": "Q95038",
+   "iso": "ES-OR",
+   "population": 304592,
+   "coord": [
+    42.16667,
+    -7.5
+   ]
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-palencia",
+   "level": 1,
+   "parentId": "es.castilla-y-leon",
+   "name": "provincia de Palencia",
+   "wikidata": "Q55269",
+   "iso": "ES-P",
+   "population": 158115,
+   "coord": [
+    42.43213,
+    -4.52065
+   ]
+  },
+  {
+   "id": "es.galicia.provincia-de-pontevedra",
+   "level": 1,
+   "parentId": "es.galicia",
+   "name": "provincia de Pontevedra",
+   "wikidata": "Q95086",
+   "iso": "ES-PO",
+   "population": 945599,
+   "coord": [
+    42.43333,
+    -8.63333
+   ]
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-salamanca",
+   "level": 1,
+   "parentId": "es.castilla-y-leon",
+   "name": "provincia de Salamanca",
+   "wikidata": "Q71080",
+   "iso": "ES-SA",
+   "population": 327685,
+   "coord": [
+    40.83,
+    -6.0
+   ]
+  },
+  {
+   "id": "es.canarias.provincia-de-santa-cruz-de-tenerife",
+   "level": 1,
+   "parentId": "es.canarias",
+   "name": "provincia de Santa Cruz de Tenerife",
+   "wikidata": "Q99976",
+   "iso": "ES-TF",
+   "population": 1074409,
+   "coord": [
+    28.16667,
+    -17.33333
+   ]
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-segovia",
+   "level": 1,
+   "parentId": "es.castilla-y-leon",
+   "name": "provincia de Segovia",
+   "wikidata": "Q55283",
+   "iso": "ES-SG",
+   "population": 156788,
+   "coord": [
+    41.16667,
+    -4.0
+   ]
+  },
+  {
+   "id": "es.andalucia.provincia-de-sevilla",
+   "level": 1,
+   "parentId": "es.andalucia",
+   "name": "provincia de Sevilla",
+   "wikidata": "Q95088",
+   "iso": "ES-SE",
+   "population": 1967746,
+   "coord": [
+    37.5,
+    -5.5
+   ]
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-soria",
+   "level": 1,
+   "parentId": "es.castilla-y-leon",
+   "name": "provincia de Soria",
+   "wikidata": "Q55276",
+   "iso": "ES-SO",
+   "population": 90150,
+   "coord": [
+    41.66667,
+    -2.66667
+   ]
+  },
+  {
+   "id": "es.cataluna.provincia-de-tarragona",
+   "level": 1,
+   "parentId": "es.cataluna",
+   "name": "provincia de Tarragona",
+   "wikidata": "Q98392",
+   "iso": "ES-T",
+   "population": 861531,
+   "coord": [
+    41.16667,
+    1.0
+   ]
+  },
+  {
+   "id": "es.aragon.provincia-de-teruel",
+   "level": 1,
+   "parentId": "es.aragon",
+   "name": "provincia de Teruel",
+   "wikidata": "Q54955",
+   "iso": "ES-TE",
+   "population": 135661,
+   "coord": [
+    40.66667,
+    -0.66667
+   ]
+  },
+  {
+   "id": "es.castilla-la-mancha.provincia-de-toledo",
+   "level": 1,
+   "parentId": "es.castilla-la-mancha",
+   "name": "provincia de Toledo",
+   "wikidata": "Q54929",
+   "iso": "ES-TO",
+   "population": 740148,
+   "coord": [
+    39.8,
+    -4.15
+   ]
+  },
+  {
+   "id": "es.comunidad-valenciana.provincia-de-valencia",
+   "level": 1,
+   "parentId": "es.comunidad-valenciana",
+   "name": "provincia de Valencia",
+   "wikidata": "Q54939",
+   "iso": "ES-V",
+   "population": 2709433,
+   "coord": [
+    39.47722,
+    -0.37667
+   ]
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-valladolid",
+   "level": 1,
+   "parentId": "es.castilla-y-leon",
+   "name": "provincia de Valladolid",
+   "wikidata": "Q71097",
+   "iso": "ES-VA",
+   "population": 525398,
+   "coord": [
+    41.58333,
+    -4.66667
+   ]
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-zamora",
+   "level": 1,
+   "parentId": "es.castilla-y-leon",
+   "name": "provincia de Zamora",
+   "wikidata": "Q71113",
+   "iso": "ES-ZA",
+   "population": 165832,
+   "coord": [
+    41.75,
+    -6.0
+   ]
+  },
+  {
+   "id": "es.aragon.provincia-de-zaragoza",
+   "level": 1,
+   "parentId": "es.aragon",
+   "name": "provincia de Zaragoza",
+   "wikidata": "Q55180",
+   "iso": "ES-Z",
+   "population": 983539,
+   "coord": [
+    41.58333,
+    -1.0
+   ]
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-avila",
+   "level": 1,
+   "parentId": "es.castilla-y-leon",
+   "name": "provincia de Ávila",
+   "wikidata": "Q55288",
+   "iso": "ES-AV",
+   "population": 158989,
+   "coord": [
+    40.61609,
+    -4.92903
+   ]
+  },
+  {
+   "id": "es.pais-vasco.alava",
+   "level": 1,
+   "parentId": "es.pais-vasco",
+   "name": "Álava",
+   "wikidata": "Q81801",
+   "iso": "ES-VI",
+   "population": 339137,
+   "coord": [
+    42.83333,
+    -2.75
+   ]
+  },
+  {
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.madrid",
+   "level": 2,
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
+   "name": "Madrid",
+   "wikidata": "Q2807",
+   "population": 3506730,
+   "coord": [
+    40.41694,
+    -3.70333
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.cataluna.provincia-de-barcelona.barcelona",
+   "level": 2,
+   "parentId": "es.cataluna.provincia-de-barcelona",
+   "name": "Barcelona",
+   "wikidata": "Q1492",
+   "population": 1717247,
+   "coord": [
+    41.3825,
+    2.17694
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-valenciana.provincia-de-valencia.valencia",
+   "level": 2,
+   "parentId": "es.comunidad-valenciana.provincia-de-valencia",
+   "name": "Valencia",
+   "wikidata": "Q8818",
+   "population": 840792,
+   "coord": [
+    39.47,
+    -0.37639
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.aragon.provincia-de-zaragoza.zaragoza",
+   "level": 2,
+   "parentId": "es.aragon.provincia-de-zaragoza",
+   "name": "Zaragoza",
+   "wikidata": "Q10305",
+   "population": 702435,
+   "coord": [
+    41.65,
+    -0.88333
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-sevilla.sevilla",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-sevilla",
+   "name": "Sevilla",
+   "wikidata": "Q8717",
+   "population": 689423,
+   "coord": [
+    37.38861,
+    -5.995
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-malaga.malaga",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-malaga",
+   "name": "Málaga",
+   "wikidata": "Q8851",
+   "population": 599063,
+   "coord": [
+    36.71667,
+    -4.41667
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.region-de-murcia.provincia-de-murcia.murcia",
+   "level": 2,
+   "parentId": "es.region-de-murcia.provincia-de-murcia",
+   "name": "Murcia",
+   "wikidata": "Q12225",
+   "population": 486453,
+   "coord": [
+    37.98333,
+    -1.13028
+   ],
+   "tier": "generic",
+   "note": "restaurada como cidade: No Wikidata Murcia (Q12225) é só 'municipio de España' e a província é Q24271891 (ES-MU), então ela volta como cidade."
+  },
+  {
+   "id": "es.islas-baleares.provincia-de-baleares.palma-de-mallorca",
+   "level": 2,
+   "parentId": "es.islas-baleares.provincia-de-baleares",
+   "name": "Palma de Mallorca",
+   "wikidata": "Q8826",
+   "population": 434786,
+   "coord": [
+    39.56667,
+    2.64972
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.canarias.las-palmas.las-palmas-de-gran-canaria",
+   "level": 2,
+   "parentId": "es.canarias.las-palmas",
+   "name": "Las Palmas de Gran Canaria",
+   "wikidata": "Q11974",
+   "population": 381868,
+   "coord": [
+    28.12722,
+    -15.43139
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-valenciana.provincia-de-alicante.alicante",
+   "level": 2,
+   "parentId": "es.comunidad-valenciana.provincia-de-alicante",
+   "name": "Alicante",
+   "wikidata": "Q11959",
+   "population": 366221,
+   "coord": [
+    38.34528,
+    -0.48306
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.pais-vasco.vizcaya.bilbao",
+   "level": 2,
+   "parentId": "es.pais-vasco.vizcaya",
+   "name": "Bilbao",
+   "wikidata": "Q8692",
+   "population": 351124,
+   "coord": [
+    43.26306,
+    -2.935
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-cordoba.cordoba",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-cordoba",
+   "name": "Córdoba",
+   "wikidata": "Q5818",
+   "population": 323262,
+   "coord": [
+    37.89,
+    -4.78
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-valladolid.valladolid",
+   "level": 2,
+   "parentId": "es.castilla-y-leon.provincia-de-valladolid",
+   "name": "Valladolid",
+   "wikidata": "Q8356",
+   "population": 302614,
+   "coord": [
+    41.65198,
+    -4.72856
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.galicia.provincia-de-pontevedra.vigo",
+   "level": 2,
+   "parentId": "es.galicia.provincia-de-pontevedra",
+   "name": "Vigo",
+   "wikidata": "Q8745",
+   "population": 295729,
+   "coord": [
+    42.23583,
+    -8.72667
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.cataluna.provincia-de-barcelona.hospitalet-de-llobregat",
+   "level": 2,
+   "parentId": "es.cataluna.provincia-de-barcelona",
+   "name": "Hospitalet de Llobregat",
+   "wikidata": "Q15470",
+   "population": 289510,
+   "coord": [
+    41.35889,
+    2.09917
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.asturias.provincia-de-asturias.gijon",
+   "level": 2,
+   "parentId": "es.asturias.provincia-de-asturias",
+   "name": "Gijón",
+   "wikidata": "Q12273",
+   "population": 269894,
+   "coord": [
+    43.52931,
+    -5.67732
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.pais-vasco.alava.vitoria",
+   "level": 2,
+   "parentId": "es.pais-vasco.alava",
+   "name": "Vitoria",
+   "wikidata": "Q14318",
+   "population": 260699,
+   "coord": [
+    42.84667,
+    -2.67306
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.galicia.provincia-de-la-coruna.la-coruna",
+   "level": 2,
+   "parentId": "es.galicia.provincia-de-la-coruna",
+   "name": "La Coruña",
+   "wikidata": "Q8757",
+   "population": 251543,
+   "coord": [
+    43.37111,
+    -8.39611
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-valenciana.provincia-de-alicante.elche",
+   "level": 2,
+   "parentId": "es.comunidad-valenciana.provincia-de-alicante",
+   "name": "Elche",
+   "wikidata": "Q10509",
+   "population": 245557,
+   "coord": [
+    38.26694,
+    -0.69833
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-granada.granada",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-granada",
+   "name": "Granada",
+   "wikidata": "Q8810",
+   "population": 233975,
+   "coord": [
+    37.175,
+    -3.6
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.cataluna.provincia-de-barcelona.tarrasa",
+   "level": 2,
+   "parentId": "es.cataluna.provincia-de-barcelona",
+   "name": "Tarrasa",
+   "wikidata": "Q13939",
+   "population": 233270,
+   "coord": [
+    41.56111,
+    2.00806
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.cataluna.provincia-de-barcelona.badalona",
+   "level": 2,
+   "parentId": "es.cataluna.provincia-de-barcelona",
+   "name": "Badalona",
+   "wikidata": "Q15468",
+   "population": 231542,
+   "coord": [
+    41.43333,
+    2.23333
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.cataluna.provincia-de-barcelona.sabadell",
+   "level": 2,
+   "parentId": "es.cataluna.provincia-de-barcelona",
+   "name": "Sabadell",
+   "wikidata": "Q12258",
+   "population": 225368,
+   "coord": [
+    41.54833,
+    2.1075
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.asturias.provincia-de-asturias.oviedo",
+   "level": 2,
+   "parentId": "es.asturias.provincia-de-asturias",
+   "name": "Oviedo",
+   "wikidata": "Q14317",
+   "population": 223968,
+   "coord": [
+    43.3625,
+    -5.85028
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.region-de-murcia.provincia-de-murcia.cartagena",
+   "level": 2,
+   "parentId": "es.region-de-murcia.provincia-de-murcia",
+   "name": "Cartagena",
+   "wikidata": "Q162615",
+   "population": 221398,
+   "coord": [
+    37.60194,
+    -0.98417
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.mostoles",
+   "level": 2,
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
+   "name": "Móstoles",
+   "wikidata": "Q187826",
+   "population": 214817,
+   "coord": [
+    40.33333,
+    -3.86667
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-cadiz.jerez-de-la-frontera",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-cadiz",
+   "name": "Jerez de la Frontera",
+   "wikidata": "Q12303",
+   "population": 213634,
+   "coord": [
+    36.7,
+    -6.11667
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.canarias.provincia-de-santa-cruz-de-tenerife.santa-cruz-de-tenerife",
+   "level": 2,
+   "parentId": "es.canarias.provincia-de-santa-cruz-de-tenerife",
+   "name": "Santa Cruz de Tenerife",
+   "wikidata": "Q14328",
+   "population": 211957,
+   "coord": [
+    28.46667,
+    -16.25
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.navarra.provincia-de-navarra.pamplona",
+   "level": 2,
+   "parentId": "es.navarra.provincia-de-navarra",
+   "name": "Pamplona",
+   "wikidata": "Q10282",
+   "population": 209094,
+   "coord": [
+    42.81667,
+    -1.65
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-almeria.almeria",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-almeria",
+   "name": "Almería",
+   "wikidata": "Q10400",
+   "population": 205468,
+   "coord": [
+    36.84167,
+    -2.46389
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.alcala-de-henares",
+   "level": 2,
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
+   "name": "Alcalá de Henares",
+   "wikidata": "Q46940",
+   "population": 203208,
+   "coord": [
+    40.48181,
+    -3.3643
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.leganes",
+   "level": 2,
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
+   "name": "Leganés",
+   "wikidata": "Q77433",
+   "population": 195734,
+   "coord": [
+    40.32825,
+    -3.7654
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.getafe",
+   "level": 2,
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
+   "name": "Getafe",
+   "wikidata": "Q8802",
+   "population": 193238,
+   "coord": [
+    40.3,
+    -3.71667
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.fuenlabrada",
+   "level": 2,
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
+   "name": "Fuenlabrada",
+   "wikidata": "Q54902",
+   "population": 190076,
+   "coord": [
+    40.28333,
+    -3.8
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.pais-vasco.guipuzcoa.san-sebastian",
+   "level": 2,
+   "parentId": "es.pais-vasco.guipuzcoa",
+   "name": "San Sebastián",
+   "wikidata": "Q10313",
+   "population": 189866,
+   "coord": [
+    43.32,
+    -1.98
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-valenciana.provincia-de-castellon.castellon-de-la-plana",
+   "level": 2,
+   "parentId": "es.comunidad-valenciana.provincia-de-castellon",
+   "name": "Castellón de la Plana",
+   "wikidata": "Q15092",
+   "population": 183711,
+   "coord": [
+    39.98598,
+    -0.03744
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-burgos.burgos",
+   "level": 2,
+   "parentId": "es.castilla-y-leon.provincia-de-burgos",
+   "name": "Burgos",
+   "wikidata": "Q9580",
+   "population": 177402,
+   "coord": [
+    42.34083,
+    -3.69972
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.alcorcon",
+   "level": 2,
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
+   "name": "Alcorcón",
+   "wikidata": "Q10372",
+   "population": 175719,
+   "coord": [
+    40.34932,
+    -3.82845
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.cantabria.provincia-de-cantabria.santander",
+   "level": 2,
+   "parentId": "es.cantabria.provincia-de-cantabria",
+   "name": "Santander",
+   "wikidata": "Q12233",
+   "population": 175425,
+   "coord": [
+    43.46667,
+    -3.8
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.castilla-la-mancha.provincia-de-albacete.albacete",
+   "level": 2,
+   "parentId": "es.castilla-la-mancha.provincia-de-albacete",
+   "name": "Albacete",
+   "wikidata": "Q15095",
+   "population": 175191,
+   "coord": [
+    38.99556,
+    -1.85583
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.canarias.provincia-de-santa-cruz-de-tenerife.san-cristobal-de-la-laguna",
+   "level": 2,
+   "parentId": "es.canarias.provincia-de-santa-cruz-de-tenerife",
+   "name": "San Cristóbal de La Laguna",
+   "wikidata": "Q54898",
+   "population": 161108,
+   "coord": [
+    28.48528,
+    -16.31667
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-malaga.marbella",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-malaga",
+   "name": "Marbella",
+   "wikidata": "Q484799",
+   "population": 159786,
+   "coord": [
+    36.51136,
+    -4.88344
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.la-rioja.la-rioja.logrono",
+   "level": 2,
+   "parentId": "es.la-rioja.la-rioja",
+   "name": "Logroño",
+   "wikidata": "Q14325",
+   "population": 152150,
+   "coord": [
+    42.47,
+    -2.44556
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.extremadura.provincia-de-badajoz.badajoz",
+   "level": 2,
+   "parentId": "es.extremadura.provincia-de-badajoz",
+   "name": "Badajoz",
+   "wikidata": "Q15679",
+   "population": 150209,
+   "coord": [
+    38.87789,
+    -6.97061
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.torrejon-de-ardoz",
+   "level": 2,
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
+   "name": "Torrejón de Ardoz",
+   "wikidata": "Q489839",
+   "population": 146359,
+   "coord": [
+    40.45,
+    -3.48306
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.cataluna.provincia-de-lerida.lerida",
+   "level": 2,
+   "parentId": "es.cataluna.provincia-de-lerida",
+   "name": "Lérida",
+   "wikidata": "Q15090",
+   "population": 146266,
+   "coord": [
+    41.61667,
+    0.63333
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-salamanca.salamanca",
+   "level": 2,
+   "parentId": "es.castilla-y-leon.provincia-de-salamanca",
+   "name": "Salamanca",
+   "wikidata": "Q15695",
+   "population": 146110,
+   "coord": [
+    40.965,
+    -5.66417
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.cataluna.provincia-de-tarragona.tarragona",
+   "level": 2,
+   "parentId": "es.cataluna.provincia-de-tarragona",
+   "name": "Tarragona",
+   "wikidata": "Q15088",
+   "population": 143649,
+   "coord": [
+    41.1175,
+    1.25278
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-huelva.huelva",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-huelva",
+   "name": "Huelva",
+   "wikidata": "Q12246",
+   "population": 143215,
+   "coord": [
+    37.25,
+    -6.95
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-sevilla.dos-hermanas",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-sevilla",
+   "name": "Dos Hermanas",
+   "wikidata": "Q489205",
+   "population": 142519,
+   "coord": [
+    37.28361,
+    -5.92222
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.parla",
+   "level": 2,
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
+   "name": "Parla",
+   "wikidata": "Q824651",
+   "population": 137471,
+   "coord": [
+    40.23722,
+    -3.77417
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.cataluna.provincia-de-barcelona.mataro",
+   "level": 2,
+   "parentId": "es.cataluna.provincia-de-barcelona",
+   "name": "Mataró",
+   "wikidata": "Q11492",
+   "population": 131683,
+   "coord": [
+    41.53333,
+    2.45
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-cadiz.algeciras",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-cadiz",
+   "name": "Algeciras",
+   "wikidata": "Q484552",
+   "population": 126589,
+   "coord": [
+    36.1275,
+    -5.45389
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.cataluna.provincia-de-barcelona.santa-coloma-de-gramanet",
+   "level": 2,
+   "parentId": "es.cataluna.provincia-de-barcelona",
+   "name": "Santa Coloma de Gramanet",
+   "wikidata": "Q15473",
+   "population": 123981,
+   "coord": [
+    41.45389,
+    2.21111
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.castilla-y-leon.provincia-de-leon.leon",
+   "level": 2,
+   "parentId": "es.castilla-y-leon.provincia-de-leon",
+   "name": "León",
+   "wikidata": "Q15699",
+   "population": 123446,
+   "coord": [
+    42.59889,
+    -5.56694
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.alcobendas",
+   "level": 2,
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
+   "name": "Alcobendas",
+   "wikidata": "Q487679",
+   "population": 123342,
+   "coord": [
+    40.53333,
+    -3.63333
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-jaen.jaen",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-jaen",
+   "name": "Jaén",
+   "wikidata": "Q15681",
+   "population": 112235,
+   "coord": [
+    37.76972,
+    -3.78889
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.cataluna.provincia-de-tarragona.reus",
+   "level": 2,
+   "parentId": "es.cataluna.provincia-de-tarragona",
+   "name": "Reus",
+   "wikidata": "Q487096",
+   "population": 111601,
+   "coord": [
+    41.15487,
+    1.10871
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-almeria.roquetas-de-mar",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-almeria",
+   "name": "Roquetas de Mar",
+   "wikidata": "Q499184",
+   "population": 111240,
+   "coord": [
+    36.78139,
+    -2.61472
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.andalucia.provincia-de-cadiz.cadiz",
+   "level": 2,
+   "parentId": "es.andalucia.provincia-de-cadiz",
+   "name": "Cádiz",
+   "wikidata": "Q15682",
+   "population": 109950,
+   "coord": [
+    36.535,
+    -6.2975
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.cataluna.provincia-de-gerona.gerona",
+   "level": 2,
+   "parentId": "es.cataluna.provincia-de-gerona",
+   "name": "Gerona",
+   "wikidata": "Q7038",
+   "population": 108666,
+   "coord": [
+    41.98333,
+    2.81667
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.galicia.provincia-de-orense.orense",
+   "level": 2,
+   "parentId": "es.galicia.provincia-de-orense",
+   "name": "Orense",
+   "wikidata": "Q99151",
+   "population": 105769,
+   "coord": [
+    42.33556,
+    -7.86406
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.canarias.las-palmas.telde",
+   "level": 2,
+   "parentId": "es.canarias.las-palmas",
+   "name": "Telde",
+   "wikidata": "Q55845",
+   "population": 104168,
+   "coord": [
+    27.99845,
+    -15.41668
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.comunidad-de-madrid.provincia-de-madrid.rivas-vaciamadrid",
+   "level": 2,
+   "parentId": "es.comunidad-de-madrid.provincia-de-madrid",
+   "name": "Rivas-Vaciamadrid",
+   "wikidata": "Q644481",
+   "population": 103148,
+   "coord": [
+    40.33944,
+    -3.51806
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.pais-vasco.vizcaya.baracaldo",
+   "level": 2,
+   "parentId": "es.pais-vasco.vizcaya",
+   "name": "Baracaldo",
+   "wikidata": "Q487801",
+   "population": 102986,
+   "coord": [
+    43.29722,
+    -2.99167
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.galicia.provincia-de-la-coruna.santiago-de-compostela",
+   "level": 2,
+   "parentId": "es.galicia.provincia-de-la-coruna",
+   "name": "Santiago de Compostela",
+   "wikidata": "Q14314",
+   "population": 100965,
+   "coord": [
+    42.88333,
+    -8.53333
+   ],
+   "tier": "generic"
+  },
+  {
+   "id": "es.galicia.provincia-de-lugo.lugo",
+   "level": 2,
+   "parentId": "es.galicia.provincia-de-lugo",
+   "name": "Lugo",
+   "wikidata": "Q11125",
+   "population": 100143,
+   "coord": [
+    43.01167,
+    -7.55722
+   ],
+   "tier": "generic"
+  }
+ ],
+ "notes": [
+  "Divisões administrativas: 2 nível(is) a partir das relações P150 vigentes.",
+  "Cidades: população >= 100.000; ligadas à divisão mais profunda que as contém (P131).",
+  "Os níveis foram nomeados pelo tipo (P31) mais comum de cada nível — renomeie à vontade."
+ ]
+}

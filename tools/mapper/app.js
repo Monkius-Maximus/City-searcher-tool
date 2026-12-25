@@ -379,7 +379,7 @@ function creatorFor(parentId) {
   const lbl = h('div', 'slab', '+ adicionar ' + KIND[KIND_ORDER[lvl]]);
   lbl.style.padding = '0 0 6px'; box.appendChild(lbl);
   const ta = h('textarea');
-  ta.placeholder = 'Um nome por linha…\nEx.: Boa Viagem\n     Recife Antigo';
+  ta.placeholder = 'Um nome por linha…';
   ta.rows = 2;
   box.appendChild(ta);
   const row = h('div', 'crow');

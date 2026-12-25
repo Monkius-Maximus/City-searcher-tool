@@ -28,7 +28,12 @@ archetypes/_template.md      blank kit for new archetypes
 dossiers/_template.md        blank structure for new hero dossiers
 ```
 
-## Current status (Brazil)
+## Current status
+
+**Spain** (`gazetteer/es.json`): researched from Wikidata with `tools/research.py`, reviewed through `research/es/corrections.json` — 17 autonomous communities + Ceuta and Melilla, 50 provinces, 67 municipalities above 100k people. No archetypes or dossiers yet.
+
+**Brazil:**
+
 
 - **Gazetteer:** 5 regions, 10 states loaded, sub-regions for PE / BA / CE
 - **Archetype library:** 10 archetypes + 3 variants; ~5 multi-state. Nordeste near saturation (PE full price → BA ~60% → CE ~35%)
