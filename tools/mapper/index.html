@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>City Searcher — editor de mundo</title>
+<meta name="claude:search" content="Editor de mapa de localidades: regiões, estados, cidades, bairros e locais desenhados como zonas aninhadas, com zoom contínuo como num mapa de estratégia por províncias. Clique para entrar numa localidade, crie e edite lugares no painel lateral e exporte as edições. Visual escuro de HUD de jogo, com rótulos em verde.">
 <style>
 :root{
   --bg:#0b0e0d; --panel:#101614; --panel2:#0d1211; --line:#1e2b27;
@@ -139,6 +140,11 @@ svg{width:100%;height:100%;display:block;touch-action:none}
   display:flex;gap:7px;align-items:baseline}
 .acti .g{font-family:var(--mono);font-size:9px;flex:0 0 auto}
 .empty{padding:14px 13px;color:var(--faint);font-size:11.5px;line-height:1.6}
+button.armed{border-color:var(--red)!important;color:var(--red)!important;background:rgba(255,107,94,.12)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;max-width:min(560px,92vw);
+  background:var(--panel);border:1px solid var(--accent);color:var(--ink);padding:9px 14px;border-radius:2px;
+  font-size:12px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#toast[hidden]{display:none}
 
 /* ── formulários de CRUD ────────────────────────────────── */
 .creator{padding:11px 13px;border-bottom:1px solid var(--line);background:var(--panel2)}

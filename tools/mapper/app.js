@@ -521,16 +521,36 @@ function editorFor(id) {
   const del = h('button', 'danger', '🗑 excluir');
   del.onclick = () => {
     const kids = subCount(id);
-    const msg = kids ? `Excluir "${n.name}" e ${kids} descendente(s)?` : `Excluir "${n.name}"?`;
-    if (!confirm(msg)) return;
-    removeNode(id); sel = null;
-    if (chain(scope).indexOf(id) >= 0 || scope === id) scope = n.parentId;
-    frame(scope); tick(); drawChrome(); drawSide();
+    armed(del, kids ? `confirmar: apaga ${kids + 1} nó(s)` : 'confirmar exclusão', () => {
+      removeNode(id); sel = null;
+      if (chain(scope).indexOf(id) >= 0 || scope === id) scope = n.parentId;
+      frame(scope); tick(); drawChrome(); drawSide();
+      notify(`"${n.name}" excluído${kids ? ` com ${kids} descendente(s)` : ''}.`);
+    });
   };
   foot.appendChild(del);
   d.appendChild(foot);
   return d;
 }
+/* Confirmação dentro da página, em dois cliques. confirm() e alert() são
+   bloqueados quando o mapa roda publicado (frame do viewer), e o botão
+   simplesmente não fazia nada. */
+function armed(btn, question, action) {
+  if (btn.dataset.armed) { clearTimeout(+btn.dataset.armed); action(); return; }
+  const label = btn.textContent;
+  btn.textContent = question; btn.classList.add('armed');
+  btn.dataset.armed = String(setTimeout(() => {
+    delete btn.dataset.armed; btn.textContent = label; btn.classList.remove('armed');
+  }, 4000));
+}
+function notify(text) {
+  let t = document.getElementById('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status');
+            document.body.appendChild(t); }
+  t.textContent = text; t.hidden = false;
+  clearTimeout(notify.timer); notify.timer = setTimeout(() => { t.hidden = true; }, 6000);
+}
+
 function subCount(id) { let c = 0; for (const k of N[id].childIds) c += 1 + subCount(k); return c; }
 
 /* ── cromo: trilha, abas, números, legenda ─────────────────────────────── */
@@ -687,13 +707,16 @@ document.getElementById('file').onchange = e => {
     ed = Object.assign(blank(), {added: j.added || [], patched: j.patched || {},
       removed: j.removed || [], rects: j.rects || {}});
     save(); rebuild(); frame(scope); tick(); drawChrome(); drawSide();
-  } catch (err) { alert('Arquivo inválido: ' + err.message); } };
+    notify('Edições importadas.');
+  } catch (err) { notify('Arquivo inválido: ' + err.message); } };
   r.readAsText(f); e.target.value = '';
 };
-document.getElementById('reset').onclick = () => {
-  if (!confirm('Descartar todas as edições locais? O que já está no repositório permanece.')) return;
-  ed = blank(); save(); rebuild(); scope = null; sel = null;
-  frame(null); tick(); drawChrome(); drawSide();
+document.getElementById('reset').onclick = e => {
+  armed(e.currentTarget, 'descartar edições locais?', () => {
+    ed = blank(); save(); rebuild(); scope = null; sel = null;
+    frame(null); tick(); drawChrome(); drawSide();
+    notify('Edições locais descartadas. O que está no repositório continua igual.');
+  });
 };
 window.addEventListener('resize', renderMap);
 
